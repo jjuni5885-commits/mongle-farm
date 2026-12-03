@@ -522,13 +522,13 @@ function arrowGeo(scale){const s=new THREE.Shape();const p=[[0,.26],[.24,.02],[.
 
 // ---------- species (original mongle critters) ----------
 const SPEC={
-  bunny:{body:'#fff4f7',dark:'#f5d5e0',feet:'#f8dbe5',arrow:'#ff4f93'},
+  bunny:{body:'#ffd6e4',dark:'#ffb3cb',feet:'#fff0f5',arrow:'#ff4f93'},
   chick:{body:'#ffdc2e',dark:'#ffb71a',feet:'#ff8a2a',arrow:'#2f8fff'},
-  cow:  {body:'#ffffff',dark:'#4a3b3b',feet:'#e8dede',arrow:'#ff8a1f'},
+  cow:  {body:'#ffffff',dark:'#3b3232',feet:'#5a4a4a',arrow:'#ff8a1f'},
   cat:  {body:'#a7b2c9',dark:'#5b6479',feet:'#ffffff',arrow:'#9b55ff'},
   frog: {body:'#94e06c',dark:'#6cc24a',feet:'#7fd25a',arrow:'#ff3d5a'},
   bear: {body:'#9c6542',dark:'#6f4329',feet:'#f0d2b2',arrow:'#00b8a9'},
-  puppy:{body:'#f6ead8',dark:'#c98f5a',feet:'#fffaf2',arrow:'#3d7bff'},
+  puppy:{body:'#ecc79a',dark:'#8f5a34',feet:'#fffaf2',arrow:'#3d7bff'},
   hamster:{body:'#ffaa48',dark:'#e5822a',feet:'#ffe2cc',arrow:'#ff5fa8'},
 };
 const SP_KEYS=['bunny','chick','cow','cat','frog','bear','puppy','hamster'];
@@ -547,6 +547,8 @@ function buildCritterTemplate(sp){
     if(sp==='bear')b.scale.set(1.14,1.06,1.04);  // bear: chunky, the broadest friend on the farm
     else if(sp==='cat')b.scale.set(.86,.94,1.12);  // cat: slim and long
     else if(sp==='hamster')b.scale.set(1.08,.84,.9);  // hamster: a low round dumpling
+    else if(sp==='bunny')b.scale.set(.9,1.1,.94);  // bunny: small, tall and upright
+    else if(sp==='cow')b.scale.set(1.06,1,1.12);  // cow: long and sturdy
     model.add(b)}
   // feet
   for(const sx of[-1,1])for(const sz of[-1,1])S(model,mf,.085,sx*.18,.07,sz*.2-.03,1,.7,1.25,false,GS_LO);
@@ -554,7 +556,7 @@ function buildCritterTemplate(sp){
   const head=new THREE.Group();head.position.set(0,.56,.4);model.add(head);
   // little round tail on the back
   // big pom-pom tail up on the rump: from above it marks the back end at a glance
-  if(sp!=='cat'&&sp!=='chick'){const TC={bunny:'#ffc2d6',cow:'#5a4646',frog:'#5aa83a',bear:'#f4d8bd',puppy:'#c98f5a',hamster:'#fffaf0'}[sp]||C.dark;
+  if(sp!=='cat'&&sp!=='chick'&&sp!=='puppy'){const TC={bunny:'#ffffff',cow:'#5a4646',frog:'#5aa83a',bear:'#f4d8bd',puppy:'#c98f5a',hamster:'#fffaf0'}[sp]||C.dark;
     S(model,M(TC,{roughness:.9}),.15,0,.58,-.4,1,.95,.9,true);S(model,M(TC,{roughness:.9}),.1,.07,.66,-.36,1,1,1,false,GS_LO);S(model,M(TC,{roughness:.9}),.1,-.07,.64,-.37,1,1,1,false,GS_LO)}
   S(head,mb,.29,0,0,0,1.05,.96,1,true);
   // eyes
@@ -569,8 +571,9 @@ function buildCritterTemplate(sp){
   const smile=new THREE.Mesh(new THREE.TorusGeometry(.032,.009,6,12,Math.PI),BLACK);smile.rotation.z=Math.PI;smile.position.set(0,-.06,.285);
   // species dressing
   if(sp==='bunny'){
-    for(const k of[-1,1]){const ear=new THREE.Group();ear.position.set(k*.11,.2,-.06);ear.rotation.set(-.45,0,k*.18);head.add(ear);
-      S(ear,mb,.075,0,.2,0,1,2.9,.7,true);S(ear,M('#ffb3ca'),.045,0,.2,.035,1,2.4,.4)}
+    for(const k of[-1,1]){const ear=new THREE.Group();ear.position.set(k*.11,.2,-.06);ear.rotation.set(-.22,0,k*.16);head.add(ear);
+      S(ear,mb,.08,0,.24,0,1,3.4,.7,true);S(ear,M('#ff8fb4'),.048,0,.24,.04,1,2.8,.4)}
+    S(head,M('#fff6f9'),.11,0,-.08,.2,1.3,.75,.7,true);
     S(head,M('#ff8fb0'),.03,0,-.02,.29,1.2,.9,1);head.add(smile);
   }else if(sp==='chick'){
     // two-part orange beak, a curly feather sprout, flappy wings and a fanned tail (the tail marks the back end)
@@ -585,7 +588,7 @@ function buildCritterTemplate(sp){
     for(const k of[-1,1])S(head,M('#8a5a5a'),.025,k*.055,-.06,.3,1,1.2,.6);
     for(const k of[-1,1]){const h=new THREE.Mesh(GC,M('#ffe9a8'));h.scale.set(.045,.11,.045);h.position.set(k*.14,.26,-.02);h.rotation.z=-k*.4;h.castShadow=true;head.add(h)}
     for(const k of[-1,1]){const e=S(head,mb,.085,k*.3,.05,-.02,1.7,.6,1,true);e.rotation.z=k*.35;S(head,M('#ffc3cf'),.05,k*.31,.05,.02,1.5,.4,.4)}
-    for(const [x,y,z,r] of[[.26,.56,-.12,.13],[-.3,.44,.1,.12],[.02,.74,-.22,.11],[-.14,.7,.08,.08],[.38,.34,.16,.09]])S(model,md,r,x,y,z,1,.6,1);
+    for(const [x,y,z,r] of[[.24,.62,-.16,.17],[-.3,.46,.08,.14],[-.08,.74,-.3,.14],[-.16,.72,.06,.1],[.36,.36,.14,.1],[.1,.7,.12,.08]])S(model,md,r,x,y,z,1,.55,1);
     S(head,md,.1,.12,.15,.12,1,.8,.6);
   }else if(sp==='cat'){
     for(const k of[-1,1]){const e=new THREE.Mesh(GC,mb);e.scale.set(.1,.17,.08);e.position.set(k*.16,.26,-.02);e.rotation.z=-k*.25;e.castShadow=true;head.add(e);
@@ -608,9 +611,11 @@ function buildCritterTemplate(sp){
     for(const k of[-1,1])S(model,M('#f7dcc0'),.045,k*.18,.05,.06,1,.5,1,false,GS_LO);
   }else if(sp==='puppy'){
     // floppy brown ears, eye patch, button nose, little tongue
-    for(const k of[-1,1]){const ear=S(head,md,.1,k*.27,.02,-.02,.75,1.7,1,true);ear.rotation.z=k*.35}
-    S(head,md,.085,.12,.05,.22,1.2,1.1,.45);
-    S(head,M('#fffaf2'),.13,0,-.09,.2,1.15,.8,.75,true);S(head,BLACK,.04,0,-.04,.32,1.3,.9,.9);
+    for(const k of[-1,1]){const ear=S(head,md,.11,k*.28,-.04,-.02,.7,2.1,1,true);ear.rotation.set(0,0,k*.22)}
+    S(head,md,.085,.12,.07,.22,1.2,1.1,.45);
+    S(head,M('#fffaf2'),.14,0,-.09,.22,1.15,.8,.95,true);S(model,M('#fffaf2'),.2,0,.3,.25,1,1,.4);
+    {const c=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.42,-.38),new THREE.Vector3(0,.62,-.52),new THREE.Vector3(0,.82,-.46),new THREE.Vector3(0,.84,-.32)]);
+     const t=new THREE.Mesh(new THREE.TubeGeometry(c,14,.065,8),md);t.castShadow=true;model.add(t);S(model,md,.068,0,.84,-.32)}S(head,BLACK,.04,0,-.04,.32,1.3,.9,.9);
     S(head,M('#ff7f9f'),.03,0,-.15,.3,1,.6,.6);
   }else if(sp==='hamster'){
     // round pink-lined ears, big white cheeks and belly, tiny nose
