@@ -3,6 +3,7 @@
 - 원본: 맨 위 index.html 하나. 지인 링크(GitHub Pages), app/(Capacitor), 포털판이 모두 여기서 나온다
 - 포털판: portal/README.md대로 `python3 build.py ../index.html <three.min.js> en.tsv out`. 새 한글 문구는 portal/en.tsv에 영어를 더하고, 새 글자는 font.py로 글꼴을 다시 자른다
 - app/(앱 스토어용)은 지금 쓰지 않는다. 지우지 않고 둔다
+- 게임 확인 도구: Tower-test 저장소 gamekit/ (쓰는 법 Tower-test/.claude/skills/gamekit/SKILL.md). 이 게임은 `--root ../mongle-farm --map "three.min.js=../mongle-farm/app/vendor/three.min.js" --realtime`
 
 ## 프로젝트 역할 (팀장 2026-11-28 정리)
 - 게임 만들기, 고치기: Claude "게임 만들기" 프로젝트(Code). 이 저장소 원본만 고친다
