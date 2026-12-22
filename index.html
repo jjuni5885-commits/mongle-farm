@@ -23,6 +23,7 @@
   --grass:#8fd46b; --cream:#fff8ec; --ink:#5a3d32;
   --pink:#ff8fab; --pink-d:#e56a8c; --sun:#ffd34d; --sun-d:#f2a81d;
   --font:'Jua','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --uz:1; --hz:1;
   color-scheme:light;
 }
 html,body{height:100%}
@@ -37,7 +38,7 @@ body{background:var(--grass);color:var(--ink);font-family:var(--font);overflow:h
 .vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(20,50,10,.28) 100%)}
 .hud{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding-block:10px 4px;pointer-events:none}
 .hud > *{pointer-events:auto}
-body.inMenu .hud,body.inMenu .foot,body.inMenu .tmRow{visibility:hidden}
+body.inMenu .hud,body.inMenu .foot,body.inMenu .tmRow,body.inMenu .tip{visibility:hidden}
 .kbd{display:none;margin-top:10px;font-size:14px;color:#8a6a5a;text-align:center}
 @media (hover:hover) and (pointer:fine){.kbd{display:block}}
 body.touched .kbd{display:none}
@@ -55,7 +56,7 @@ body.touched .kbd{display:none}
 .ibtn:focus-visible,.btn:focus-visible{outline:3px solid var(--pink-d);outline-offset:2px}
 .foot{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2;display:flex;justify-content:center;pointer-events:none}
 .tip{position:absolute;left:16px;right:16px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:2;text-align:center;pointer-events:none}
-.tip span{display:inline-block;background:rgba(255,248,236,.95);padding:8px 16px;border-radius:16px;font-size:17px;
+.tip span{display:inline-block;background:rgba(255,248,236,.95);padding:8px 16px;border-radius:16px;font-size:17px;word-break:keep-all;text-wrap:balance;
   box-shadow:0 3px 0 rgba(90,61,50,.18);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .loading{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#d8f5b8,#8fd36a 55%,#6cc04a);font-size:18px;color:#3f7a2a;transition:opacity .5s}
@@ -106,7 +107,8 @@ body.touched .kbd{display:none}
 .coinPill{display:inline-flex;align-items:center;gap:5px;background:#fff6d6;border-radius:999px;padding:4px 12px 4px 6px;font-size:18px;color:#b8701a;margin-bottom:6px;box-shadow:inset 0 0 0 2px #ffe08a}
 .btn.c{display:flex;align-items:center;justify-content:center;gap:8px;background:#ffb84d;box-shadow:0 5px 0 #d98a1e;font-size:18px;margin-bottom:10px}
 .btn.c .coin{width:26px;height:26px}.btn.c:disabled{filter:grayscale(.8);opacity:.6}
-.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;padding:0 2px 4px;max-height:calc(100vh/var(--uz) - 226px);max-height:calc(100dvh/var(--uz) - 226px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.shop::-webkit-scrollbar{display:none}
 .hat{border:none;border-radius:16px;background:#fff;font-family:var(--font);color:var(--ink);padding:6px 2px 8px;display:grid;justify-items:center;gap:2px;box-shadow:0 3px 0 #e8dcc4;cursor:pointer}
 .hat svg.pic{width:58px;height:46px}.hat b{font-weight:400;font-size:15px}.hat small{display:flex;align-items:center;gap:3px;font-size:13px;color:#b8701a}.hat small .coin{width:15px;height:15px}
 .hat.on{background:#fff2c2;box-shadow:0 3px 0 #f0c44a,inset 0 0 0 3px #ffd34d}.hat.lock{opacity:.55}
@@ -153,7 +155,7 @@ body.touched .kbd{display:none}
 .row{display:flex;gap:8px}.row .btn{font-size:16px;padding:11px 4px}
 .title{word-break:keep-all;font-weight:400;font-size:40px;line-height:1.1;letter-spacing:.5px;color:#f0628f;text-shadow:0 3px 0 #ffd3e1,0 6px 12px rgba(90,61,50,.12);margin:8px 0 6px}
 .title small{display:block;font-size:18px;color:var(--ink);text-shadow:none;margin-top:10px;letter-spacing:0}
-.lvgrid{position:relative;height:min(60vh,520px);overflow-y:auto;overflow-x:hidden;margin:0 -8px;border-radius:22px;background:linear-gradient(#bfe8a0,#9fdc7c 40%,#a8e08a);box-shadow:inset 0 0 0 3px #8fcf6e;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.lvgrid{position:relative;height:min(calc(60vh/var(--uz)),520px);overflow-y:auto;overflow-x:hidden;margin:0 -8px;border-radius:22px;background:linear-gradient(#bfe8a0,#9fdc7c 40%,#a8e08a);box-shadow:inset 0 0 0 3px #8fcf6e;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .lvgrid::-webkit-scrollbar{display:none}
 .map{position:relative;width:100%}
 .map svg.road{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -179,7 +181,7 @@ body.touched .kbd{display:none}
 .lv.t-hard{box-shadow:inset 0 0 0 3px #ffb37a}.lv.t-super{box-shadow:inset 0 0 0 3px #ff8fab;background:#fff2f6}
 .lv:disabled{opacity:.4;cursor:default}
 .ibtn,.pill{flex:none}
-.ov{overflow-y:auto;overscroll-behavior:contain}
+.ov{overflow-y:auto;overscroll-behavior:contain;grid-template-columns:minmax(0,1fr);padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
 @media (max-height:640px){.card{padding:16px 16px 14px}.btn{padding:11px;font-size:19px;margin-top:8px}.title{font-size:34px;margin:4px 0}.title small{font-size:16px;margin-top:6px}.row .btn{padding:9px 4px;font-size:15px}.card .iosTip{margin-top:14px;padding:6px 28px 6px 10px}}
 @media (max-width:390px){.hud{gap:6px}.hud .pill{padding:5px 10px;font-size:16px}.hearts svg{width:20px;height:20px}.ibtn{width:40px;height:40px}}
 .lnk{display:block;margin:14px auto 0;border:none;background:none;font-family:var(--font);font-size:14px;color:#8a7060;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -196,7 +198,9 @@ body.touched .kbd{display:none}
 .iap button em{font-style:normal;background:#ff7fa8;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px}.iap button.own{opacity:.55}
 .row.two .btn.c{font-size:17px;padding:11px 4px;margin-bottom:0}.row.two{margin-bottom:10px}
 .btn.c.bk{background:#7fc8ff;box-shadow:0 5px 0 #4f98d6;position:relative}.btn.c.bk i{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ff4d6d;border:2px solid #fff}
-#ovBook{z-index:6}.book{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 10px}
+#ovBook{z-index:6}.book{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 0;padding:0 2px 14px;max-height:calc(100vh/var(--uz) - 196px);max-height:calc(100dvh/var(--uz) - 196px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}
+.book::-webkit-scrollbar{display:none}
+body.wide #ovBook .card{width:min(620px,100%)}body.wide .book{grid-template-columns:repeat(4,1fr)}
 .bk1{background:#fff;border-radius:16px;padding:6px 8px 8px;box-shadow:0 3px 0 #e8dcc4;display:grid;justify-items:center;gap:2px;font-size:15px}
 .bk1 img,.bk1 .ph{width:78px;height:78px}.bk1 .ph{display:grid;place-items:center;font-size:40px;color:#d9c9ad}.bk1.no{opacity:.6}.bk1 .bar{width:100%;height:8px;border-radius:5px;background:#f0e4cc;overflow:hidden}.bk1 .bar i{display:block;height:100%;background:linear-gradient(90deg,#7fc8ff,#b28bff)}
 .bk1 small{font-size:12px;opacity:.7}.bk1 .claim{margin-top:2px}
@@ -205,7 +209,22 @@ body.touched .kbd{display:none}
 #ovMove{z-index:6}.card p.mvP{font-size:15px;word-break:keep-all;margin-bottom:6px}.card p.mvS{font-size:13px;opacity:.75;margin:6px 0 12px;word-break:keep-all}
 .mvRow{display:flex;gap:8px;align-items:stretch}.mvRow input{flex:1;min-width:0;border:2px solid #e8dcc4;border-radius:14px;padding:0 12px;font-family:var(--font);font-size:15px;color:var(--ink);background:#fff}
 .mvRow .btn{width:auto;margin:0;padding:10px 14px;font-size:16px}
+body.noAds #bAdHeart,body.noAds #bAdDouble,body.noAds #bAdCoin,body.noAds #iapGrid,body.noAds .shopH{display:none!important}
 #hurt{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,80,110,0) 45%,rgba(255,60,100,.55) 100%)}
+body.wide .foot{justify-content:flex-start}
+body.wide .tip{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}body.wide .tip span{max-width:calc(45vw/var(--hz))}
+body.wide #ovWin{justify-items:end;align-items:center;padding-right:max(20px,6vw);padding-bottom:max(10px,env(safe-area-inset-bottom,0px));background:linear-gradient(to left,rgba(50,100,60,.32),rgba(0,0,0,0) 60%)}
+.hud .tm{margin-left:2px}
+/* big screens (PC, tablets): the phone-sized HUD and cards looked lost, so they are drawn 25% larger */
+@media (min-width:900px) and (min-height:600px){:root{--uz:1.25;--hz:1.25}.hud,.foot,.tip,.card,#banner,#toast{zoom:1.25}}
+/* phones held sideways: cards are drawn a little smaller so they fit the short screen */
+@media (max-height:480px) and (min-aspect-ratio:1/1){:root{--uz:.82}.card{zoom:.82}}
+/* keyboard key badges on the round buttons, mouse users only */
+#bHint.cd svg{opacity:.4}#bHint.cd::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(90,61,50,.26);animation:hintCd 4s linear forwards;pointer-events:none}
+@keyframes hintCd{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+.ibtn{position:relative}.kb{display:none;position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-style:normal;font-size:10px;line-height:1;padding:2px 5px 3px;border-radius:7px;background:#5a3d32;color:#fff8ec;pointer-events:none;letter-spacing:.3px}
+@media (hover:hover) and (pointer:fine){.kb{display:block}}
+body.touched .kb{display:none}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 </head>
@@ -219,15 +238,15 @@ body.touched .kbd{display:none}
     <div class="pill" id="lvPill">레벨 1</div>
     <div class="pill hearts" id="hearts" aria-label="남은 하트"></div>
     <div class="sp"></div>
-    <button class="ibtn" id="bHint" aria-label="힌트"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z" fill="#ffd34d" stroke="#5a3d32" stroke-width="1.6"/><path d="M9.5 20.5h5" stroke="#5a3d32" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    <button class="ibtn" id="bRe" aria-label="다시 하기"><svg viewBox="0 0 24 24" fill="none" stroke="#5a3d32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
-    <button class="ibtn" id="bMenu" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="#5a3d32" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+    <button class="ibtn" id="bHint" aria-label="힌트"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z" fill="#ffd34d" stroke="#5a3d32" stroke-width="1.6"/><path d="M9.5 20.5h5" stroke="#5a3d32" stroke-width="1.8" stroke-linecap="round"/></svg><i class="kb">H</i></button>
+    <button class="ibtn" id="bRe" aria-label="다시 하기"><svg viewBox="0 0 24 24" fill="none" stroke="#5a3d32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><i class="kb">R</i></button>
+    <button class="ibtn" id="bMenu" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="#5a3d32" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg><i class="kb">Esc</i></button>
   </div>
-  <div class="tmRow"><div class="pill tm" id="timer" aria-label="남은 시간" hidden><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="13.5" r="8" fill="#fff" stroke="#5a3d32" stroke-width="2"/><path d="M12 9v4.6l3 1.8" stroke="#5a3d32" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9.5 3h5" stroke="#5a3d32" stroke-width="2.2" stroke-linecap="round"/></svg><b id="timerN">0:00</b></div></div>
+  <div class="tmRow" id="tmRow"><div class="pill tm" id="timer" aria-label="남은 시간" hidden><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="13.5" r="8" fill="#fff" stroke="#5a3d32" stroke-width="2"/><path d="M12 9v4.6l3 1.8" stroke="#5a3d32" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9.5 3h5" stroke="#5a3d32" stroke-width="2.2" stroke-linecap="round"/></svg><b id="timerN">0:00</b></div></div>
   <div id="banner" hidden><b id="banT"></b><small id="banS"></small></div>
   <div id="finger" hidden><div class="rip"></div><svg viewBox="0 0 64 80" width="58" height="72"><path d="M22 6c-4 0-7 3-7 7v34l-5-6c-3-3-8-3-10 0-2 2-2 6 0 8l15 19c3 4 8 7 14 7h11c9 0 15-7 15-16V35c0-4-3-6-6-6s-5 2-5 5v-3c0-4-3-6-6-6s-5 2-5 5v-2c0-4-3-6-6-6-2 0-4 1-5 3V13c0-4-3-7-7-7z" fill="#fff" stroke="#5a3d32" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 15c0-3 2-5 4-5" stroke="#ffd0dc" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div>
   <div class="tip" id="tip" hidden><span id="tipTx"></span></div>
-  <div class="foot"><div class="pill" id="left">남은 친구 0</div><button class="boost" id="bBal" aria-label="풍선 아이템"><svg viewBox="0 0 32 40"><path d="M16 26c-1 3 1 5-1 8s1 5 0 6" fill="none" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="16" cy="13" rx="11" ry="12.5" fill="#ff8fb1"/><path d="M13.5 25h5l-2.5 2.5z" fill="#ff6f99"/><ellipse cx="11.5" cy="8" rx="3" ry="4.5" fill="#fff" opacity=".55" transform="rotate(-25 11.5 8)"/></svg><b id="balN">3</b></button></div>
+  <div class="foot"><div class="pill" id="left">남은 친구 0</div><button class="boost" id="bBal" aria-label="풍선 아이템"><svg viewBox="0 0 32 40"><path d="M16 26c-1 3 1 5-1 8s1 5 0 6" fill="none" stroke="#8a6a5a" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="16" cy="13" rx="11" ry="12.5" fill="#ff8fb1"/><path d="M13.5 25h5l-2.5 2.5z" fill="#ff6f99"/><ellipse cx="11.5" cy="8" rx="3" ry="4.5" fill="#fff" opacity=".55" transform="rotate(-25 11.5 8)"/></svg><b id="balN">3</b><i class="kb">B</i></button></div>
 </div>
 <div id="toast"></div>
 <div id="hurt"></div>
@@ -380,9 +399,14 @@ if(IN_KAKAO){let gone=false;try{gone=sessionStorage.getItem('kkGo')==='1'}catch(
 
 // ---------- audio ----------
 let AC=null,master=null;
+// output bus: glue compressor -> make-up gain -> limiter -> speakers. Returns the node everything plays into
+const BUS_GAIN=2;
+function mkBus(ac){const lim=ac.createDynamicsCompressor();lim.threshold.value=-6;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=0;lim.release.value=.12;lim.connect(ac.destination);
+  const mk=ac.createGain();mk.gain.value=BUS_GAIN;mk.connect(lim);
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.004;comp.release.value=.2;comp.connect(mk);return comp}
 function audio(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();
-    // master chain: gentle glue compressor + a soft room reverb send shared by music and effects
-    const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.attack.value=.004;comp.release.value=.2;comp.connect(AC.destination);
+    // master chain: gentle glue compressor, make-up gain and a limiter (full level on phone speakers without clipping) + a soft room reverb send shared by music and effects
+    const comp=mkBus(AC);
     master=AC.createGain();master.gain.value=.8;master.connect(comp);
     const len=AC.sampleRate*1.8|0,ir=AC.createBuffer(2,len,AC.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const k=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-k,3.2)*(i<200?i/200:1)}}
     const conv=AC.createConvolver();conv.buffer=ir;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;REV=AC.createGain();REV.gain.value=.9;REV.connect(lp);lp.connect(conv);const wet=AC.createGain();wet.gain.value=.22;conv.connect(wet);wet.connect(comp);
@@ -391,7 +415,7 @@ function audio(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioCon
 let REV=null;
 // one synth voice: osc -> (filter) -> amp envelope -> dry + reverb send
 function vox(f0,f1,dur,{type='sine',vol=.2,delay=0,att=.008,vib=0,vibF=6,lp=0,q=1,wet=.25,dest=null,mid=0,t0=null}={}){
-  if(!AC)return;const t=t0??(AC.currentTime+delay);const o=AC.createOscillator(),g=AC.createGain();o.type=type;
+  if(!AC)return;if(f0>16000)return;f1=Math.min(f1,16000);if(mid)mid=Math.min(mid,16000);const t=t0??(AC.currentTime+delay);const o=AC.createOscillator(),g=AC.createGain();o.type=type;
   o.frequency.setValueAtTime(f0,t);if(mid){o.frequency.exponentialRampToValueAtTime(mid,t+dur*.4);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur)}else if(f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
   if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=vibF;lg.gain.value=f0*vib;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur+.05)}
   let node=o;if(lp){const fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;fl.Q.value=q;o.connect(fl);node=fl}
@@ -422,7 +446,7 @@ const SFX={
     puppy:()=>{vox(700,1100,.09,{type:'triangle',vol:.13,lp:2600,wet:.15});vox(760,1200,.08,{type:'triangle',vol:.11,lp:2600,delay:.12,wet:.15})},
     hamster:()=>{for(let i=0;i<3;i++)vox(3000+i*200,3400,.035,{vol:.08,delay:i*.05,wet:.12})}};(V[sp]||V.bunny)()}),
   // bump: springy wobble + soft thud
-  boing:SND(()=>{vox(320,160,.42,{vol:.22,vib:.12,vibF:22,wet:.15});vox(120,60,.18,{vol:.25,wet:0});noise(.08,400,.08,0,{type:'lowpass',sweep:.5,wet:0})}),
+  boing:SND(()=>{vox(320,160,.42,{vol:.19,vib:.12,vibF:22,wet:.15});vox(120,60,.18,{vol:.2,wet:0});noise(.08,400,.08,0,{type:'lowpass',sweep:.5,wet:0})}),
   // friend pops into the house
   poof:SND(()=>{vox(700,1400,.08,{vol:.1,wet:.2});bell(1568+Math.random()*400,.04,.05,.5)}),
   win:SND(()=>{const n=[523.25,659.25,783.99,1046.5,1318.5];n.forEach((f,i)=>{vox(f,f,.4,{type:'triangle',vol:.16,delay:i*.08,wet:.35});bell(f*2,.05,i*.08,.5)});
@@ -436,7 +460,7 @@ const SFX={
   hint:SND(()=>{[0,2,4].forEach(i=>bell(pn(i+5),.06,i*.07,.5))}),
   start:SND(()=>{noise(.35,500,.06,0,{sweep:4,wet:.1});[0,1,2].forEach(i=>vox(pn(i*2+5),pn(i*2+5),.25,{type:'triangle',vol:.08,delay:.08+i*.07,wet:.3}))}),
   // hard / super-hard banner: little drum hits, a roll for super
-  alarm:SND(t=>{const hit=(d,f)=>{vox(f,f*.5,.25,{vol:.28,delay:d,wet:.1});noise(.12,1800,.05,d,{wet:.05})};
+  alarm:SND(t=>{const hit=(d,f)=>{vox(f,f*.5,.25,{vol:t==='super'?.12:.2,delay:d,wet:.1});noise(.12,1800,.05,d,{wet:.05})};
     if(t==='super'){for(let i=0;i<10;i++)noise(.06,2500,.03+i*.006,i*.05,{wet:.05});hit(.55,150);hit(.55,110);noise(.7,6000,.06,.55,{type:'highpass',sweep:1,wet:.4})}
     else{hit(0,170);hit(.18,130)}})
 };
@@ -447,19 +471,27 @@ const notes=s=>s.trim().split(/\s+/).map(x=>x==='-'?null:x);
 const SONGS={
   // 몽글 산책: the bouncy everyday marimba tune
   stroll:{bpm:108,inst:'marimba',drums:1,mel:notes('E5 G5 C6 G5 A5 G5 E5 - C5 E5 A5 E5 G5 E5 C5 - F5 A5 C6 A5 D6 C6 A5 - G5 B5 D6 B5 C6 - G5 - E5 G5 C6 E6 D6 C6 A5 - A5 C6 E6 C6 B5 A5 E5 - F5 A5 C6 F6 E6 D6 C6 A5 G5 B5 D6 F6 E6 - C6 -'),
-    chords:[['C3','E3','G3'],['A2','C3','E3'],['F2','A2','C3'],['G2','B2','D3'],['C3','E3','G3'],['A2','C3','E3'],['F2','A2','C3'],['G2','B2','D3']]},
+    chords:[['C3','E3','G3'],['A2','C3','E3'],['F2','A2','C3'],['G2','B2','D3'],['C3','E3','G3'],['A2','C3','E3'],['F2','A2','C3'],['G2','B2','D3']],
+    mel2:notes('A5 - C6 A5 F5 - A5 - B5 - D6 B5 G5 - B5 - G5 B5 E6 - D6 B5 G5 - A5 C6 E6 - C6 - A5 - F5 A5 C6 F6 - E6 D6 C6 D6 - B5 G5 B5 D6 G6 - E6 - C6 G5 E5 G5 C6 - C6 - - - G5 - C5 -'),
+    chords2:[['F2','A2','C3'],['G2','B2','D3'],['E2','G2','B2'],['A2','C3','E3'],['F2','A2','C3'],['G2','B2','D3'],['C3','E3','G3'],['C3','E3','G3']]},
   // 낮잠 자장가: slow music-box lullaby for breather levels and the title screen
   nap:{bpm:88,inst:'box',drums:0,mel:notes('B5 - - D6 B5 - G5 - E5 - G5 - B5 - G5 - C6 - E6 - D6 C6 B5 - A5 - - F#5 A5 - D6 - B5 - D6 - G6 - D6 - E6 - D6 B5 G5 - E5 - C6 - B5 A5 E5 - A5 - F#5 - A5 - D6 - - -'),
-    chords:[['G2','B2','D3'],['E2','G2','B2'],['C3','E3','G3'],['D3','F#3','A3'],['G2','B2','D3'],['E2','G2','B2'],['A2','C3','E3'],['D3','F#3','A3']]},
+    chords:[['G2','B2','D3'],['E2','G2','B2'],['C3','E3','G3'],['D3','F#3','A3'],['G2','B2','D3'],['E2','G2','B2'],['A2','C3','E3'],['D3','F#3','A3']],
+    mel2:notes('E6 - - C6 - G5 - - F#6 - - D6 - A5 - - D6 - B5 - F#5 - B5 - E6 - - B5 - G5 - - C6 - E6 - G6 - E6 - D6 - F#6 - A6 - F#6 D6 G6 - D6 - B5 - G5 - B5 - - - G5 - - -'),
+    chords2:[['C3','E3','G3'],['D3','F#3','A3'],['B2','D3','F#3'],['E2','G2','B2'],['C3','E3','G3'],['D3','F#3','A3'],['G2','B2','D3'],['G2','B2','D3']]},
   // 두근두근 탈출: brisker minor-ish chase for hard levels (still cute)
   chase:{bpm:128,inst:'pluck',drums:2,mel:notes('D5 - F5 A5 - A5 G5 F5 D5 - F5 Bb5 - A5 G5 F5 C6 - A5 F5 - G5 A5 C6 G5 - E5 C5 - D5 E5 G5 A5 - D6 A5 - F5 G5 A5 Bb5 - A5 G5 - F5 D5 F5 G5 A5 G5 E5 C5 - E5 G5 A5 - C#6 - E6 - A5 -'),
-    chords:[['D3','F3','A3'],['Bb2','D3','F3'],['F2','A2','C3'],['C3','E3','G3'],['D3','F3','A3'],['Bb2','D3','F3'],['C3','E3','G3'],['A2','C#3','E3']]}
+    chords:[['D3','F3','A3'],['Bb2','D3','F3'],['F2','A2','C3'],['C3','E3','G3'],['D3','F3','A3'],['Bb2','D3','F3'],['C3','E3','G3'],['A2','C#3','E3']],
+    mel2:notes('G5 - Bb5 D6 - D6 Bb5 G5 E5 - G5 C6 - C6 G5 E5 F5 - A5 C6 - F6 - C6 D6 - A5 F5 - D5 F5 A5 Bb5 - G5 Bb5 D6 - Bb5 - A5 - C#6 E6 - C#6 A5 - D6 - F6 D6 A5 - F5 D5 D5 - - A5 - D6 - -'),
+    chords2:[['G2','Bb2','D3'],['C3','E3','G3'],['F2','A2','C3'],['D3','F3','A3'],['G2','Bb2','D3'],['A2','C#3','E3'],['D3','F3','A3'],['D3','F3','A3']]}
 };
 function bgmLead(f,t,inst){const d=BGM.gain;
   if(inst==='box'){vox(f,f,.9,{vol:.11,t0:t,dest:d,wet:.45});vox(f*2.76,f*2.76,.3,{vol:.03,t0:t,dest:d,wet:.45});vox(f*2,f*2,.5,{vol:.025,t0:t,dest:d,wet:.4})}
   else if(inst==='pluck'){vox(f,f,.32,{type:'triangle',vol:.12,t0:t,dest:d,lp:3200,wet:.25});vox(f*2,f*2,.12,{vol:.03,t0:t,dest:d,wet:.2})}
   else{vox(f,f,.42,{vol:.15,t0:t,dest:d,wet:.3});vox(f*4,f*4,.08,{vol:.035,t0:t,dest:d,wet:.2})}}
-function bgmStep(i,t){const S=SONGS[BGM.song],bar=(i>>3)%8,b=i%8,ch=S.chords[bar],d=BGM.gain;const m=S.mel[i%64];if(m)bgmLead(NT(m),t,S.inst);
+// song form A A B A, 8 bars each (about a minute before it repeats). The repeats of A get a soft octave sparkle on top so the loop keeps changing
+function bgmStep(i,t){const S=SONGS[BGM.song],sec=(i>>6)%4,B=sec===2&&!!S.mel2,bar=(i>>3)%8,b=i%8,ch=(B?S.chords2:S.chords)[bar],d=BGM.gain;const m=(B?S.mel2:S.mel)[i%64];
+  if(m){const f=NT(m);bgmLead(f,t,S.inst);if(sec===1&&b%4===0||sec===3&&b%4===2)vox(f*2,f*2,.5,{vol:.028,t0:t,dest:d,wet:.5})}
   const spb=60/S.bpm/2;
   // soft pad holds the chord for the whole bar
   if(b===0)ch.forEach((n,k)=>vox(NT(n)*2,NT(n)*2,spb*8.2,{type:'triangle',vol:.022,att:spb*2,t0:t,dest:d,lp:1400,wet:.5}));
@@ -502,27 +534,31 @@ const fill=new THREE.DirectionalLight(0xffe0f0,.15);fill.position.set(6,5,10);sc
 const rim=new THREE.DirectionalLight(0xfff6e0,.4);rim.position.set(3,6,-12);scene.add(rim);
 
 // shared geometry + materials
-const GS=new THREE.SphereGeometry(1,18,12), GS_LO=new THREE.SphereGeometry(1,14,10);
-const GC=new THREE.ConeGeometry(1,1,20);
+// geometries that are built once and reused on every level are marked with keep(); everything else a level builds is freed when the level is replaced
+const keep=g=>{if(g)g.userData.keep=1;return g};
+function disposeTree(root){root.traverse(o=>{if(o.isSprite)return;if(o.isInstancedMesh)o.dispose();const g=o.geometry;if(g&&!g.userData.keep)g.dispose()})}
+const GS=keep(new THREE.SphereGeometry(1,18,12)), GS_LO=keep(new THREE.SphereGeometry(1,14,10)), GS_S=keep(new THREE.SphereGeometry(1,11,8)), GS_XS=keep(new THREE.SphereGeometry(1,8,6));
+const GC=keep(new THREE.ConeGeometry(1,1,20));
 const matCache={};
 function M(color,opt={}){const k=color+JSON.stringify(opt);if(!matCache[k])matCache[k]=new THREE.MeshStandardMaterial(Object.assign({color,roughness:.62,metalness:0},opt));return matCache[k]}
 const BLACK=M('#2a1d1a',{roughness:.18}), WHITE=M('#ffffff',{roughness:.3,emissive:'#ffffff',emissiveIntensity:.6}), BLUSH=M('#ff9fb6',{roughness:.9,transparent:true,opacity:.85});
 const fmCache={};
 function FM(color){if(!fmCache[color])fmCache[color]=new THREE.MeshPhysicalMaterial({color,roughness:.9,sheen:.6,sheenRoughness:.8,sheenColor:new THREE.Color('#ffffff')});return fmCache[color]}
 let _fluff=null;
-function fluffGeo(){if(_fluff)return _fluff;const g=new THREE.SphereGeometry(1,15,10);const ps=[{geo:g,color:new THREE.Color(1,1,1),m:new THREE.Matrix4().compose(new THREE.Vector3(0,.36,-.04),new THREE.Quaternion(),new THREE.Vector3(.367,.31,.396))}];
-  const add=(x,y,z,r)=>ps.push({geo:g,color:new THREE.Color(1,1,1),m:new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion(),new THREE.Vector3(r,r*.9,r))});
+function fluffGeo(){if(_fluff)return _fluff;const g=new THREE.SphereGeometry(1,16,11),gb=new THREE.SphereGeometry(1,11,8);const ps=[{geo:g,color:new THREE.Color(1,1,1),m:new THREE.Matrix4().compose(new THREE.Vector3(0,.36,-.04),new THREE.Quaternion(),new THREE.Vector3(.367,.31,.396))}];
+  const add=(x,y,z,r)=>ps.push({geo:gb,color:new THREE.Color(1,1,1),m:new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion(),new THREE.Vector3(r,r*.9,r))});
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;add(Math.cos(a)*.27,.35+(i%2)*.025,Math.sin(a)*.31-.04,.165)}
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;add(Math.cos(a)*.14,.52,Math.sin(a)*.17-.07,.16)}
   add(0,.6,-.08,.15);add(0,.42,-.38,.16);
-  const out=[],nor=[];let n=0;const gs=ps.map(p=>{const q=g.toNonIndexed();q.applyMatrix4(p.m);n+=q.attributes.position.count;return q});
+  const out=[],nor=[];let n=0;const gs=ps.map(p=>{const q=p.geo.toNonIndexed();q.applyMatrix4(p.m);n+=q.attributes.position.count;return q});
   const P=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;gs.forEach(q=>{P.set(q.attributes.position.array,o*3);N.set(q.attributes.normal.array,o*3);o+=q.attributes.position.count});
   _fluff=new THREE.BufferGeometry();_fluff.setAttribute('position',new THREE.BufferAttribute(P,3));_fluff.setAttribute('normal',new THREE.BufferAttribute(N,3));_fluff.computeBoundingSphere();return _fluff}
-function S(par,mat,r,x,y,z,sx=1,sy=1,sz=1,shadow=false,geo=GS){const m=new THREE.Mesh(geo,mat);m.scale.set(r*sx,r*sy,r*sz);m.position.set(x,y,z);if(shadow){m.castShadow=true}par.add(m);return m}
+// a ball: small ones (eye glints, noses, spots: a few pixels on screen) get lighter spheres automatically
+function S(par,mat,r,x,y,z,sx=1,sy=1,sz=1,shadow=false,geo=null){if(!geo||geo===GS_LO){const big=r*Math.max(sx,sy,sz);geo=big<.05?GS_XS:big<.11?GS_S:big<.21||geo===GS_LO?GS_LO:GS}const m=new THREE.Mesh(geo,mat);m.scale.set(r*sx,r*sy,r*sz);m.position.set(x,y,z);if(shadow){m.castShadow=true}par.add(m);return m}
 
 // soft contact shadow under each critter
 const blobTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,2,32,32,32);gr.addColorStop(0,'rgba(40,60,20,.55)');gr.addColorStop(.6,'rgba(40,60,20,.25)');gr.addColorStop(1,'rgba(40,60,20,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
-const BLOB_M=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false}), BLOB_G=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);
+const BLOB_M=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false}), BLOB_G=keep(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2));
 // arrow geometry (lies flat, points +z)
 function arrowGeo(scale){const s=new THREE.Shape();const p=[[0,.26],[.24,.02],[.1,.02],[.1,-.2],[-.1,-.2],[-.1,.02],[-.24,.02]].map(([x,y])=>[x*scale,y*scale]);
   s.moveTo(...p[0]);for(let i=1;i<p.length;i++)s.lineTo(...p[i]);s.closePath();
@@ -535,7 +571,7 @@ const SPEC={
   chick:{body:'#ffdc2e',dark:'#ffb71a',feet:'#ff8a2a',arrow:'#2f8fff'},
   cow:  {body:'#ffffff',dark:'#3b3232',feet:'#5a4a4a',arrow:'#ff8a1f'},
   cat:  {body:'#a7b2c9',dark:'#5b6479',feet:'#ffffff',arrow:'#9b55ff'},
-  frog: {body:'#94e06c',dark:'#6cc24a',feet:'#7fd25a',arrow:'#ff3d5a'},
+  frog: {body:'#45bd5c',dark:'#2e9a4c',feet:'#9be77c',arrow:'#ff3d5a'},
   bear: {body:'#9c6542',dark:'#6f4329',feet:'#f0d2b2',arrow:'#00b8a9'},
   puppy:{body:'#ecc79a',dark:'#8f5a34',feet:'#fffaf2',arrow:'#3d7bff'},
   hamster:{body:'#ffaa48',dark:'#e5822a',feet:'#ffe2cc',arrow:'#ff5fa8'},
@@ -565,7 +601,7 @@ function buildCritterTemplate(sp){
   const head=new THREE.Group();head.position.set(0,.56,.4);model.add(head);
   // little round tail on the back
   // big pom-pom tail up on the rump: from above it marks the back end at a glance
-  if(sp!=='cat'&&sp!=='chick'&&sp!=='puppy'){const TC={bunny:'#ffffff',cow:'#5a4646',frog:'#5aa83a',bear:'#f4d8bd',puppy:'#c98f5a',hamster:'#fffaf0'}[sp]||C.dark;
+  if(sp!=='cat'&&sp!=='chick'&&sp!=='puppy'){const TC={bunny:'#ffffff',cow:'#5a4646',frog:'#f1ff9a',bear:'#f4d8bd',puppy:'#c98f5a',hamster:'#fffaf0'}[sp]||C.dark;
     S(model,M(TC,{roughness:.9}),.15,0,.58,-.4,1,.95,.9,true);S(model,M(TC,{roughness:.9}),.1,.07,.66,-.36,1,1,1,false,GS_LO);S(model,M(TC,{roughness:.9}),.1,-.07,.64,-.37,1,1,1,false,GS_LO)}
   S(head,mb,.29,0,0,0,1.05,.96,1,true);
   // eyes
@@ -610,7 +646,7 @@ function buildCritterTemplate(sp){
     S(head,M('#ff7f9f'),.03,0,-.035,.3,1.2,.8,1);head.add(smile);
     for(const k of[-1,1])for(const dy of[-.06,-.02]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,.14,4),M('#5d6475'));w.rotation.z=Math.PI/2+k*dy*3;w.position.set(k*.27,dy-.03,.2);head.add(w)}
   }else if(sp==='frog'){
-    S(model,M('#d6f5bf'),.27,0,.3,.18,1,.85,.6);
+    S(model,M('#e6fbc8'),.27,0,.3,.18,1,.85,.6);
     const m=new THREE.Mesh(new THREE.TorusGeometry(.09,.012,6,16,Math.PI),BLACK);m.rotation.z=Math.PI;m.position.set(0,-.04,.28);head.add(m);
     for(const k of[-1,1])S(model,md,.05,k*.22,.6,-.2,1,.5,1);
   }else if(sp==='bear'){
@@ -658,7 +694,7 @@ function critterParts(sp){if(critCache[sp])return critCache[sp];const t=buildCri
   t.model.traverse(o=>{if(!o.isMesh)return;let p=o.parent,which='body';while(p&&p!==t.model){if(t.eyes.includes(p)){which=p===t.eyes[0]?'eye':'skip';break}if(p===t.head){which='head';break}p=p.parent}
     if(which==='skip')return;const base=which==='body'?mi:which==='head'?hi:ei;
     (which==='body'?body:which==='head'?head:eye).push({geo:o.geometry,color:o.material.color.clone(),m:new THREE.Matrix4().multiplyMatrices(base,o.matrixWorld)})});
-  return critCache[sp]={body:shadeRear(merge(body)),head:merge(head),eye:merge(eye).scale(1.16,1.16,1.16),headPos:t.head.position.clone(),eyePos:t.eyes.map(e=>e.position.clone())}}
+  return critCache[sp]={body:keep(shadeRear(merge(body))),head:keep(merge(head)),eye:keep(merge(eye).scale(1.16,1.16,1.16)),headPos:t.head.position.clone(),eyePos:t.eyes.map(e=>e.position.clone())}}
 const MARK_G=(()=>{const s=new THREE.Shape();const w=.19,h=.17,r=.05;
   s.moveTo(0,h);s.quadraticCurveTo(r*.4,h-r*.2,w,-h*.35);s.quadraticCurveTo(w+r*.4,-h*.75,w-r*1.2,-h*.8);s.quadraticCurveTo(0,-h*.35,-w+r*1.2,-h*.8);s.quadraticCurveTo(-w-r*.4,-h*.75,-w,-h*.35);s.quadraticCurveTo(-r*.4,h-r*.2,0,h);
   const g=new THREE.ShapeGeometry(s,10);g.rotateX(-Math.PI/2);g.scale(1,1,-1);g.computeVertexNormals();return g})();
@@ -674,7 +710,7 @@ function buildCritter(sp){const P=critterParts(sp);
   return {root,bob,head,eyes,ring,blob,P,mark:null};
 }
 // little striped nightcap with a pompom, for sleepy friends
-const CAP_G=(()=>{const g=new THREE.ConeGeometry(.21,.5,18,4,false);g.translate(0,.25,0);return g})();
+const CAP_G=keep((()=>{const g=new THREE.ConeGeometry(.21,.5,18,4,false);g.translate(0,.25,0);return g})()),CAP_BRIM_G=keep(new THREE.TorusGeometry(.19,.05,8,20));
 const CAP_T=(()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.fillStyle='#6f98ff';g.fillRect(0,0,64,64);g.fillStyle='#ffffff';for(let i=0;i<3;i++)g.fillRect(0,10+i*19,64,7);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
 const CAP_M=new THREE.MeshStandardMaterial({map:CAP_T,roughness:.75}),POM_M=new THREE.MeshStandardMaterial({color:'#fffaf0',roughness:.9});
 const CAP_AT={bunny:[0,.27,-.05,-.5],chick:[0,.3,0,-.35],cow:[0,.3,-.02,-.3],cat:[0,.3,-.02,-.3],frog:[0,.28,-.04,-.4],bear:[0,.31,-.02,-.3],puppy:[0,.3,-.02,-.3],hamster:[0,.3,-.02,-.3]};
@@ -700,7 +736,7 @@ function hatGeo(id){if(HATG[id])return HATG[id];const P=[],TOR=new THREE.TorusGe
   else if(id==='crown'){P.push(part(CY,'#ffbe1a',0,.04,0,.16,.08,.16));for(let i=0;i<6;i++){const a=i/6*Math.PI*2;P.push(part(CO,'#ffbe1a',Math.cos(a)*.14,.12,Math.sin(a)*.14,.04,.09,.04),part(SL,'#fff3a0',Math.cos(a)*.14,.17,Math.sin(a)*.14,.02))}P.push(part(SL,'#ff5c8a',0,.045,.16,.03),part(SL,'#7fc8ff',.11,.045,.115,.022),part(SL,'#7fe0a8',-.11,.045,.115,.022))}
   else if(id==='frog'){P.push(part(SL,'#8fdc6a',0,.0,0,.24,.13,.24),part(SL,'#8fdc6a',-.11,.12,.07,.075),part(SL,'#8fdc6a',.11,.12,.07,.075),part(SL,'#ffffff',-.11,.13,.13,.045),part(SL,'#ffffff',.11,.13,.13,.045),part(SL,'#3a2a22',-.11,.13,.165,.025),part(SL,'#3a2a22',.11,.13,.165,.025),part(SL,'#ff9ec4',-.17,.04,.16,.03,.02,.02),part(SL,'#ff9ec4',.17,.04,.16,.03,.02,.02))}
   else if(id==='chef'){P.push(part(CY,'#ffffff',0,.06,0,.14,.12,.14));for(let i=0;i<5;i++){const a=i/5*Math.PI*2;P.push(part(SL,'#ffffff',Math.cos(a)*.08,.17,Math.sin(a)*.08,.09))}P.push(part(SL,'#ffffff',0,.2,0,.1))}
-  const g=P.length?merge(P):null;if(g&&id==='frog')g.scale(.82,.82,.82);return HATG[id]=g}
+  const g=P.length?merge(P):null;if(g&&id==='frog')g.scale(.82,.82,.82);return HATG[id]=keep(g)}
 const HAT_M=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6});
 let hatIM=null;const _hm=new THREE.Matrix4(),_hl=new THREE.Matrix4(),_hz=new THREE.Matrix4().makeScale(0,0,0);
 function setupHats(){hatIM=null;const id=save.hat||'none',g=hatGeo(id);if(!g||!G)return;hatIM=new THREE.InstancedMesh(g,HAT_M,G.animals.length+8);hatIM.castShadow=true;hatIM.frustumCulled=false;levelGroup.add(hatIM)}
@@ -713,11 +749,11 @@ function buildShop(){$('shopCoinN').textContent=save.coins||0;try{buildIAP()}cat
   $('shopGrid').innerHTML=HATS.map(h=>{const has=own.includes(h.id),on=(save.hat||'none')===h.id;
     return `<button class="hat${on?' on':''}${!has&&(save.coins||0)<h.price?' lock':''}" data-h="${h.id}"><svg class="pic" viewBox="0 0 64 48">${h.svg}</svg><b>${h.name}</b><small>${on?'쓰는 중':has?'쓰기':'<svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd34d" stroke="#e0951a" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#f3b53a" stroke-width="1.4"/><path d="M12 7.6l1.3 2.7 3 .4-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.4z" fill="#fff6c8"/></svg>'+h.price}</small></button>`}).join('')}
 const CAP_DEEP=CAP_M.clone();CAP_DEEP.color.set('#c69cff');
-function addNightcap(m,sp,deep){const g=new THREE.Group();const cone=new THREE.Mesh(CAP_G,deep?CAP_DEEP:CAP_M);g.userData.cone=cone;cone.castShadow=true;cone.rotation.z=1.05;g.add(cone);
-  const brim=new THREE.Mesh(new THREE.TorusGeometry(.19,.05,8,20),POM_M);brim.rotation.x=Math.PI/2;g.add(brim);
+function addNightcap(m,sp,deep){const g=new THREE.Group();g.userData.noPick=1;const cone=new THREE.Mesh(CAP_G,deep?CAP_DEEP:CAP_M);g.userData.cone=cone;cone.castShadow=true;cone.rotation.z=1.05;g.add(cone);
+  const brim=new THREE.Mesh(CAP_BRIM_G,POM_M);brim.rotation.x=Math.PI/2;g.add(brim);
   const pom=new THREE.Mesh(GS,POM_M);pom.scale.setScalar(.085);pom.position.set(-Math.sin(1.05)*.5,Math.cos(1.05)*.5,0);g.add(pom);
   const q=CAP_AT[sp]||[0,.3,0,-.3];g.position.set(q[0],q[1],q[2]);g.rotation.x=q[3];g.scale.setScalar(1.25);m.head.add(g);m.cap=g;return g}
-const RING_G=new THREE.RingGeometry(.38,.48,32);
+const RING_G=keep(new THREE.RingGeometry(.38,.48,32));
 
 // obstacle textures, made once
 let OBT=null;
@@ -761,7 +797,9 @@ const grassTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#7cc254';g.fillRect(0,0,
 let levelTex=[];
 
 // ---------- merged / instanced scenery helpers ----------
-const SL=new THREE.SphereGeometry(1,14,10),SXS=new THREE.SphereGeometry(1,9,7), CYL=new THREE.CylinderGeometry(1,1,1,12), CONE=new THREE.ConeGeometry(1,1,10), BOX=new THREE.BoxGeometry(1,1,1);
+const SL=keep(new THREE.SphereGeometry(1,14,10)),SXS=keep(new THREE.SphereGeometry(1,9,7)), CYL=keep(new THREE.CylinderGeometry(1,1,1,12)), CONE=keep(new THREE.ConeGeometry(1,1,10)), BOX=keep(new THREE.BoxGeometry(1,1,1));
+// tiny things (petals, fruit: a few pixels on screen) use very light shapes, hundreds of them are drawn every frame
+const SLO=keep(new THREE.SphereGeometry(1,6,4)),CYL5=keep(new THREE.CylinderGeometry(1,1,1,5));
 const VC=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78});
 // living plants: same look, plus a soft breeze that bends the tops (height-weighted) and a gentle silhouette sheen
 const WIND={value:0};
@@ -780,7 +818,7 @@ vec3 thRgb(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1.,2./3.,1./3.))*6.-3.);return c.
 vec3 themeGrade(vec3 c){if(uTheme<.5)return c;vec3 h=thHsv(c);float g=smoothstep(.13,.19,h.x)*(1.-smoothstep(.45,.52,h.x))*smoothstep(.12,.3,h.y);if(g<=0.)return c;vec3 o;
  if(uTheme<1.5)o=thRgb(vec3(.115+(h.x-.27)*.5,min(1.,h.y*1.12),min(1.,h.z*1.05)));
  else if(uTheme<2.5)o=thRgb(vec3(.44+(h.x-.27)*.4,h.y*.85,min(1.,h.z*1.05)));
- else if(uTheme<3.5){float l=clamp(h.z*1.12,0.,1.);o=mix(vec3(.66,.76,.92),vec3(.98,.99,1.),smoothstep(.3,.85,l));}
+ else if(uTheme<3.5){float l=clamp(h.z*1.12,0.,1.);o=mix(vec3(.47,.61,.86),vec3(.87,.93,1.),smoothstep(.35,1.,l));}
  else o=thRgb(vec3(.88+(h.x-.27)*.35,h.y*.5,min(1.,h.z*1.1)));
  return mix(c,o,g);}
 `;
@@ -810,11 +848,11 @@ function instanced(geo,mat,list,shadow=true){const im=new THREE.InstancedMesh(ge
 const PROPS=(()=>{
   const tree=(leaf,leaf2,fruit)=>{const p=[part(CYL,'#9a6a3e',0,.45,0,.13,.9,.13),part(CYL,'#8a5a33',.12,.75,0,.05,.4,.05,0,0,-.7)];
     for(const [x,y,z,r,c] of[[0,1.3,0,.72,leaf],[.46,1.08,.18,.5,leaf2],[-.44,1.12,-.1,.52,leaf2],[.08,1.78,-.05,.5,leaf],[-.18,1.5,.38,.42,leaf],[.3,1.55,-.35,.4,leaf2]])p.push(part(SL,c,x,y,z,r,r*.92,r));
-    if(fruit)for(let i=0;i<8;i++){const a=i*2.3,h=1.05+(i%3)*.3;p.push(part(SXS,fruit,Math.cos(a)*.7,h,Math.sin(a)*.66+.05,.075))}
+    if(fruit)for(let i=0;i<8;i++){const a=i*2.3,h=1.05+(i%3)*.3;p.push(part(SLO,fruit,Math.cos(a)*.7,h,Math.sin(a)*.66+.05,.075))}
     return merge(p)};
   const bush=(c1,c2,fl)=>{const p=[];for(const [x,z,r,c] of[[0,0,.42,c1],[.36,.12,.3,c2],[-.34,.06,.32,c2],[.05,-.25,.3,c1]])p.push(part(SL,c,x,r*.72,z,r,r*.82,r));
-    if(fl)for(let i=0;i<7;i++){const a=i*2.1;p.push(part(SXS,fl[i%fl.length],Math.cos(a)*.34,.42+(i%2)*.12,Math.sin(a)*.25+.1,.055))}return merge(p)};
-  const flower=(petal)=>{const p=[part(CYL,'#4f9a35',0,.09,0,.012,.18,.012),part(SXS,'#ffd23f',0,.19,0,.035)];for(let i=0;i<5;i++){const a=i/5*Math.PI*2;p.push(part(SXS,petal,Math.cos(a)*.05,.19,Math.sin(a)*.05,.035,.022,.035))}return merge(p)};
+    if(fl)for(let i=0;i<7;i++){const a=i*2.1;p.push(part(SLO,fl[i%fl.length],Math.cos(a)*.34,.42+(i%2)*.12,Math.sin(a)*.25+.1,.055))}return merge(p)};
+  const flower=(petal)=>{const p=[part(CYL5,'#4f9a35',0,.09,0,.012,.18,.012),part(SLO,'#ffd23f',0,.19,0,.035)];for(let i=0;i<5;i++){const a=i/5*Math.PI*2;p.push(part(SLO,petal,Math.cos(a)*.05,.19,Math.sin(a)*.05,.035,.022,.035))}return merge(p)};
   const tuft=merge([part(CONE,'#4a9e30',0,.09,0,.03,.2,.03,0,0,.25),part(CONE,'#5cb83a',.04,.08,.01,.025,.17,.025,0,0,-.3),part(CONE,'#3f8f28',-.03,.07,-.02,.025,.15,.025,.2,0,.1)]);
   const mush=merge([part(CYL,'#fff1dc',0,.08,0,.05,.16,.05),part(SL,'#ff5d73',0,.17,0,.11,.07,.11),part(SL,'#ffffff',.04,.22,.03,.02),part(SL,'#ffffff',-.05,.2,-.02,.018)]);
   const stone=merge([part(SL,'#b9b4c2',0,.05,0,.16,.09,.13),part(SL,'#cfcad6',.1,.04,.06,.09,.06,.08)]);
@@ -823,6 +861,7 @@ const PROPS=(()=>{
     bushes:[bush('#4fae34','#5fc23f',['#ff7aa8','#ffffff']),bush('#58b83a','#47a32c',null),bush('#5cbf3c','#4aa82f',['#fff07a','#ffffff'])],
     flowers:[flower('#ffffff'),flower('#ff8fb8'),flower('#b79bff'),flower('#ffe066')],tuft,mush,stone};
 })();
+[...PROPS.trees,...PROPS.bushes,...PROPS.flowers,PROPS.tuft,PROPS.mush,PROPS.stone].forEach(keep);
 const envAnim=[],envRef={};
 
 // ---------- environment (built per level, sized to the board) ----------
@@ -845,7 +884,7 @@ function signTexture(){const c=document.createElement('canvas');c.width=256;c.he
 const signTex=signTexture();
 // farm billboard: an in-world ad slot. Today it shows house ads; a sponsor image can be dropped in via BILL_ADS later.
 const BILL_ADS=[{t:'모자 가게',s:'새 모자 입고!',bg:'#ffc9dc',fg:'#d6336c',ic:'hat'},{t:'친구 초대',s:'자랑하면 코인 +30',bg:'#bfe6ff',fg:'#1f6fb8',ic:'heart'},
-  {t:'광고 문의',s:'이 자리가 비어 있어요',bg:'#ffe58a',fg:'#a5620a',ic:'star'},{t:'오늘의 미션',s:'깨면 코인 듬뿍',bg:'#c8f5b8',fg:'#2e8a1e',ic:'star'}];
+  {t:'친구 도감',s:'친구를 모아 보세요',bg:'#ffe58a',fg:'#a5620a',ic:'star'},{t:'오늘의 미션',s:'깨면 코인 듬뿍',bg:'#c8f5b8',fg:'#2e8a1e',ic:'star'}];
 let billCanvas=null,billTex=null,billI=0;
 function drawBill(i){const a=BILL_ADS[i%BILL_ADS.length],g=billCanvas.getContext('2d'),W=320,H=200;
   g.fillStyle=a.bg;g.fillRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.55)';for(let k=0;k<8;k++){g.beginPath();g.arc(20+k*44,H-10,22,0,7);g.fill()}
@@ -857,7 +896,7 @@ function billboardTex(){if(!billCanvas){billCanvas=document.createElement('canva
   try{document.fonts&&document.fonts.load('64px Jua').then(()=>drawBill(billI))}catch(e){}}drawBill(billI++);return billTex}
 
 function buildEnv(cols,rows,seed,mask){mask=mask||[];const isVoid=(x,y)=>!!(mask[y]&&mask[y][x]);
-  if(envGroup){scene.remove(envGroup);envGroup.traverse(o=>{if(o.isInstancedMesh)o.dispose()})}
+  if(envGroup){scene.remove(envGroup);disposeTree(envGroup)}
   levelTex.forEach(t=>t.dispose());levelTex=[];envAnim.length=0;
   const E=new THREE.Group();envGroup=E;scene.add(E);const r=rng(seed);
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;E.add(ground);
@@ -1110,7 +1149,7 @@ function updateEmotes(dt){emotes=emotes.filter(e=>{e.t+=dt;const k=e.t/e.life;if
   const pop=e.t<.25?easeOutBack(e.t/.25):1;e.sp.scale.setScalar(e.size*pop);e.sp.position.y=e.y+e.t*.25;e.sp.material.opacity=k>.75?(1-k)/.25:1;return true})}
 
 // ---------- state ----------
-let idleT=2,G=null,parts=[],floats=[],shake=0,time=0,combo=0,lastExit=-9,state='title',hintT=0,hintA=null,tipTimer=0,levelGroup=null;
+let idleT=2,G=null,parts=[],floats=[],shake=0,time=0,combo=0,lastExit=-9,state='title',hintT=0,hintA=null,hintCdT=0,tipTimer=0,levelGroup=null;
 const cellPos=(c,r)=>new THREE.Vector3(c-(G.cols-1)/2,BH,r-(G.rows-1)/2);
 
 function showBanner(){const b=$('banner'),t=G.tier;
@@ -1119,26 +1158,42 @@ function showBanner(){const b=$('banner'),t=G.tier;
   b.className=t;$('banT').textContent=TIERS[t].name;$('banS').textContent=t==='easy'?'잠깐 쉬어 가요':t==='hard'?'천천히 생각해 봐요':'친구들이 잔뜩! 실수는 3번까지';
   b.hidden=true;void b.offsetWidth;b.hidden=false;clearTimeout(b._t);b._t=setTimeout(()=>b.hidden=true,window.__banHold||2200);
   if(t!=='easy')setTimeout(()=>SFX.alarm&&SFX.alarm(t),150)}
-function startLevel(L){
-  const g=genLevel(L);
-  if(levelGroup)scene.remove(levelGroup);
+// landscape screens (PC, tablets, a phone on its side) get the same puzzle laid on its side: a wide board fills a wide screen, so every friend is drawn much bigger.
+// Mirroring across the diagonal keeps the puzzle exactly the same (who blocks whom), only up<->left and right<->down swap. Heart boards stay upright.
+const wideNow=()=>innerWidth>innerHeight*1.15;
+function transposeLevel(g){const p=g.p,R=p.rows,C=p.cols,T=m=>Array.from({length:C},(_,y)=>Array.from({length:R},(_,x)=>m[x][y])),D=[3,2,1,0];
+  g.grid=T(g.grid);p.mask=T(p.mask);p.cols=R;p.rows=C;for(const a of g.animals){const r=a.r;a.r=a.c;a.c=r;a.dir=D[a.dir]}for(const o of g.obs){const r=o.r;o.r=o.c;o.c=r}}
+// quiet = rebuild the board without banner, jingle or music change (menu background, or the screen was turned before the first move)
+function startLevel(L,quiet){
+  const g=genLevel(L);const wideScr=wideNow();
+  if(wideScr&&!(g.p.shape==='heart'&&g.p.cols>=6&&g.p.rows>=7))transposeLevel(g);
+  if(levelGroup){scene.remove(levelGroup);disposeTree(levelGroup)}
   levelGroup=new THREE.Group();scene.add(levelGroup);
-  G={L,cleared0:!!(save.stars&&save.stars[L]),tier:g.p.tier||'easy',idleFor:0,taps:0,guide:null,cols:g.p.cols,rows:g.p.rows,grid:g.grid,obs:g.obs,hearts:3,mist:0,done:false,animals:g.animals};G.tLim=timeLimit(L,G.tier,g.animals.length);G.tLeft=G.tLim;G.tGrace=G.tLim?2.2:0;G.tSec=-1;
+  G={L,cleared0:!!(save.stars&&save.stars[L]),tier:g.p.tier||'easy',idleFor:0,taps:0,guide:null,cols:g.p.cols,rows:g.p.rows,grid:g.grid,obs:g.obs,hearts:3,mist:0,done:false,animals:g.animals,wideScr};G.tLim=timeLimit(L,G.tier,g.animals.length);G.tLeft=G.tLim;G.tGrace=G.tLim?2.2:0;G.tSec=-1;
   const env=buildEnv(G.cols,G.rows,L*31+7,g.p.mask);applyTheme(L);G.mask=g.p.mask;G.track={x:G.cols/2+.65,z:G.rows/2+.65,door:env.doorZ};
   G.animals.forEach((a,i)=>{Object.assign(a,{id:i,off:0,state:'idle',v:0,bt:0,wig:0,sq:0,blinkT:1+a.seed*3,appear:-(a.r*.6+a.c*.4)*.045-.05,poof:0});
     a.m=buildCritter(a.sp);a.m.root.position.copy(cellPos(a.c,a.r));a.m.root.rotation.y=Math.atan2(DX[a.dir],DZ[a.dir]);a.m.root.userData.animal=a;levelGroup.add(a.m.root);if(a.sleep){addNightcap(a.m,a.sp,a.sleep>1);a.zT=a.seed*2}});
   G.obs.forEach(o=>{o.m=buildObstacle(o.v);o.m.root.position.copy(cellPos(o.c,o.r));o.m.root.rotation.y=(o.r*3+o.c)%4*.5;o.m.root.userData.obs=o;levelGroup.add(o.m.root)});
   {const cand=G.animals.filter(a=>!a.sleep);const ng=L<3?0:(G.tier==='hard'||G.tier==='super')?2:1;for(let i=0;i<ng&&cand.length;i++){const a=cand.splice(Math.random()*cand.length|0,1)[0];a.gold=true;addGold(a)}}
   G.balMode=false;$('bBal').classList.remove('on');balLabel();
-  parts=[];floats=[];combo=0;hintA=null;emotes=[];capFly=[];party.on=false;party.list=[];$('left').style.opacity='';
+  emotes.forEach(e=>e.sp.material.dispose());parts=[];floats=[];combo=0;hintA=null;hoverA=null;hintCdT=0;$('bHint').classList.remove('cd');emotes=[];capFly=[];party.on=false;party.list=[];$('left').style.opacity='';
   fitCamera();renderHUD();
-  const tips={1:'손가락이 가리키는 친구를 톡! 얼굴 쪽으로 나가요',2:'같은 방향으로 줄 선 친구들은 줄줄이 따라 나가요',3:'부딪히면 하트가 줄어요. 차근차근!',6:'바위와 건초더미는 움직이지 않아요',8:'잠꾸러기는 바로 옆 친구가 나가면 깨어나요',21:'보라 모자 잠꾸러기는 옆 친구가 두 번 나가야 깨어나요'};
-  setupHats();showBanner();bgmSong(G.tier==='easy'?'nap':G.tier==='normal'?'stroll':'chase');if(G.L<4||G.tier==='normal')SFX.start();
-  if(tips[L]){$('tipTx').textContent=tips[L];$('tip').hidden=false;tipTimer=L===1?99:6}else $('tip').hidden=true;
+  // tips: the first three levels teach the basics; the rest appear the first time their thing is really on the board
+  // (they used to be tied to level numbers and had drifted: the rock tip showed a level early, the purple-cap tip four levels late)
+  let tip={1:'손가락이 가리키는 친구를 톡! 얼굴 쪽으로 나가요',2:'같은 방향으로 줄 선 친구들은 줄줄이 따라 나가요',3:'부딪히면 하트가 줄어요. 차근차근!'}[L];
+  if(!tip&&!quiet){const seen=save.tips||(save.tips={}),k=G.animals.some(a=>a.sleep>1)&&!seen.deep?'deep':G.animals.some(a=>a.sleep)&&!seen.sleep?'sleep':G.obs.length&&!seen.obs?'obs':'';
+    if(k){seen[k]=1;persist();tip={obs:'바위와 건초더미는 움직이지 않아요',sleep:'잠꾸러기는 바로 옆 친구가 나가면 깨어나요',deep:'보라 모자 잠꾸러기는 옆 친구가 두 번 나가야 깨어나요'}[k]}}
+  setupHats();if(quiet)$('banner').hidden=true;else{showBanner();bgmSong(G.tier==='easy'?'nap':G.tier==='normal'?'stroll':'chase');if(G.L<4||G.tier==='normal')SFX.start()}
+  if(tip){$('tipTx').textContent=tip;$('tip').hidden=false;tipTimer=L===1?99:7}else $('tip').hidden=true;
   state='play';
 }
 
 // camera: tilted farm view, distance solved so the board fits between the HUD and the bottom pill
+// big screens (PC, tablets) get a 25% larger HUD and cards (CSS zoom); uiK is the same factor for things drawn by hand
+const BIGUI=matchMedia('(min-width:900px) and (min-height:600px)');const uiK=()=>BIGUI.matches?1.25:1;
+// the timer sits in the HUD row when there is room, on its own row under it on narrow phones
+function placeTimer(){const t=$('timer'),hud=document.querySelector('.hud'),row=$('tmRow'),inline=innerWidth>=560;
+  if(inline&&t.parentNode!==hud)hud.insertBefore(t,hud.querySelector('.sp'));else if(!inline&&t.parentNode!==row)row.appendChild(t)}
 let camBase=new THREE.Vector3(),camTarget=new THREE.Vector3();
 function fitCamera(){
   if(!G)return;
@@ -1146,7 +1201,11 @@ function fitCamera(){
   const pitch=58*Math.PI/180;const dir=new THREE.Vector3(0,Math.sin(pitch),Math.cos(pitch));
   const hx=G.cols/2+.55,hz=G.rows/2+.55;
   const pts=[];for(const sx of[-1,1])for(const sz of[-1,1])for(const y of[0,.9])pts.push(new THREE.Vector3(sx*hx,y,sz*hz));pts.push(new THREE.Vector3(0,1.2,-(G.rows/2+1.3+2.3)+1.3));
-  const topLim=1-2*(Math.min(150,H*.16)/H), botLim=-1+2*(Math.min(120,H*.12)/H);
+  // room kept free: on top the HUD row (plus the timer row when the timer sits under it), at the bottom the "friends left" pill.
+  // In landscape the HUD lives in the corners, so the board may use nearly the whole height.
+  const k=uiK(),wide=wideNow(),tmUnder=G.tLim&&$('timer').parentNode.id==='tmRow';
+  const topPx=wide?64:(64+(tmUnder?36:0))*k+10, botPx=wide?22:68*k+8;
+  const topLim=1-2*topPx/H, botLim=-1+2*botPx/H;
   let tz=0,D=4;
   const proj=()=>{let ok=true,ymin=9,ymax=-9;for(const p of pts){const v=p.clone().project(camera);if(Math.abs(v.x)>.95)ok=false;ymin=Math.min(ymin,v.y);ymax=Math.max(ymax,v.y)}return{ok,ymin,ymax}};
   const place=()=>{camera.position.copy(dir).multiplyScalar(D).add(new THREE.Vector3(0,0,tz));camera.lookAt(0,0,tz);camera.updateMatrixWorld()};
@@ -1158,7 +1217,11 @@ function fitCamera(){
   camBase.copy(camera.position);camTarget.set(0,0,tz);
   sun.position.set(-6,14,8+tz);sun.target.position.set(0,0,tz);
 }
-function resize(){const W=innerWidth,H=innerHeight;renderer.setSize(W,H,false);const d=Math.min(devicePixelRatio||1,2);fx.width=W*d;fx.height=H*d;fctx.setTransform(d,0,0,d,0,0);fitCamera()}
+function resize(){const W=innerWidth,H=innerHeight;renderer.setSize(W,H,false);const d=Math.min(devicePixelRatio||1,2);fx.width=W*d;fx.height=H*d;fctx.setTransform(d,0,0,d,0,0);
+  document.body.classList.toggle('wide',wideNow());placeTimer();
+  // the screen was turned (or the window reshaped) before the first move: lay the board out again for the new shape
+  if(G&&G.wideScr!==wideNow()&&!G.taps&&!G.done&&!party.on){const st=state,th=$('tip').hidden,tx=$('tipTx').textContent,tt=tipTimer;startLevel(G.L,true);state=st;$('tipTx').textContent=tx;$('tip').hidden=th||st!=='play';tipTimer=tt}
+  fitCamera();if(party.on)party.cam=partyFrame()}
 
 const heartSvg=on=>`<svg viewBox="0 0 24 24" class="${on?'':'lost'}"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.3 4.4 2.6.8-1.3 2.2-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z" fill="#ff6f91" stroke="#c94a6c" stroke-width="1.5"/><ellipse cx="7.4" cy="8.6" rx="1.8" ry="1.2" fill="#fff" opacity=".7"/></svg>`;
 function renderHUD(){
@@ -1174,7 +1237,7 @@ function tickTimer(dt){if(!G||!G.tLim||G.done||state!=='play'||document.querySel
   if(!G.animals.some(a=>a.state==='idle'||a.state==='bump'||a.state==='float'))return;
   if(G.tGrace>0){G.tGrace-=dt;return}
   G.tLeft-=dt;renderTimer();
-  if(G.tLeft<=0){G.tLeft=0;G.done=true;G.timeUp=true;buzz([40,60,40]);setTimeout(()=>{$('failH').textContent='앗, 시간이 다 됐어요';$('failP').innerHTML='조금만 더 빨리 찾아볼까요?<br>이어하면 20초를 더 받아요.';
+  if(G.tLeft<=0){G.tLeft=0;G.done=true;G.timeUp=true;buzz([40,60,40]);const g0=G;setTimeout(()=>{if(G!==g0)return;$('failH').textContent='앗, 시간이 다 됐어요';$('failP').innerHTML='조금만 더 빨리 찾아볼까요?<br>이어하면 20초를 더 받아요.';
     {const e=$('failStreak'),k=save.streak||0;e.hidden=k<2;e.textContent=`이어하면 연속 클리어 ${k}번이 지켜져요`}SFX.fail();bgmDuck(.1,3.5);
     $('bCont').disabled=(save.coins||0)<30;$('bCont').querySelector('span').textContent=(save.coins||0)<30?`코인이 모자라요 (${save.coins||0}/30)`:'30개로 20초 받고 이어하기';$('bAdHeart').querySelector('span').textContent='광고 보고 20초 받고 이어하기';show('ovFail')},500)}}
 // continuing after a fail: give back a heart and, if the clock ran out, 20 more seconds
@@ -1254,24 +1317,40 @@ function onHit(a){
   G.hearts--;G.mist++;renderHUD();$('hurt').animate([{opacity:0},{opacity:1,offset:.15},{opacity:0}],{duration:650,easing:'ease-out'});$('hearts').animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:380});
   const hs=$('hearts').children[G.hearts];if(hs)hs.animate([{transform:'scale(1.6)'},{transform:'scale(.8)'}],{duration:350,easing:'ease-out'});
   floats.push({x:hx,y:hy-20,txt:'콩!',life:.75,max:.75,red:true});
-  if(G.hearts<=0&&!G.done){G.done=true;setTimeout(()=>{$('failH').textContent='앗, 하트가 없어요';$('failP').innerHTML='친구들이 너무 많이 부딪혔어요.<br>순서를 잘 보고 다시 해 볼까요?';$('bAdHeart').querySelector('span').textContent='광고 보고 하트 받고 이어하기';{const e=$('failStreak'),k=save.streak||0;e.hidden=k<2;e.textContent=`이어하면 연속 클리어 ${k}번이 지켜져요`}SFX.fail();bgmDuck(.1,3.5);$('bCont').disabled=(save.coins||0)<30;$('bCont').querySelector('span').textContent=(save.coins||0)<30?`코인이 모자라요 (${save.coins||0}/30)`:'30개로 하트 받고 이어하기';show('ovFail')},900)}
+  if(G.hearts<=0&&!G.done){G.done=true;const g0=G;setTimeout(()=>{if(G!==g0)return;$('failH').textContent='앗, 하트가 없어요';$('failP').innerHTML='친구들이 너무 많이 부딪혔어요.<br>순서를 잘 보고 다시 해 볼까요?';$('bAdHeart').querySelector('span').textContent='광고 보고 하트 받고 이어하기';{const e=$('failStreak'),k=save.streak||0;e.hidden=k<2;e.textContent=`이어하면 연속 클리어 ${k}번이 지켜져요`}SFX.fail();bgmDuck(.1,3.5);$('bCont').disabled=(save.coins||0)<30;$('bCont').querySelector('span').textContent=(save.coins||0)<30?`코인이 모자라요 (${save.coins||0}/30)`:'30개로 하트 받고 이어하기';show('ovFail')},900)}
 }
 
 // picking
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),-BH);
-cv.addEventListener('pointerdown',e=>{
-  if(state!=='play'||!G||G.done)return;
-  ndc.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,camera);
+function pickAt(cx,cy){
+  ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(ndc,camera);
   const roots=[...G.animals.filter(a=>a.state==='idle').map(a=>a.m.root),...G.obs.map(o=>o.m.root)];
   const hits=ray.intersectObjects(roots,true);
-  for(const h of hits){if(h.object.geometry&&h.object.geometry.type==='RingGeometry')continue;let o=h.object;while(o&&!o.userData.animal&&!o.userData.obs)o=o.parent;if(o){if(o.userData.animal){tapAnimal(o.userData.animal);return}if(o.userData.obs){o.userData.obs.wig=.6;SFX.tap();return}}}
+  // nightcaps, the floating gold coin and the tips of tall ears stick up over the friend standing behind them. A tap there is nearly always meant
+  // for that friend, so caps and coins let the tap through, and an ear tip only counts when nothing solid lies further along the tap
+  let tipHit=null;
+  for(const h of hits){if(h.object.isSprite||h.object.geometry&&h.object.geometry.type==='RingGeometry')continue;let o=h.object,thru=false;while(o&&!o.userData.animal&&!o.userData.obs){if(o.userData.noPick)thru=true;o=o.parent}if(thru||!o)continue;
+    const k=o.userData.animal?{a:o.userData.animal}:{o:o.userData.obs};if(h.point.y-o.position.y>.92){tipHit=tipHit||k;continue}return k}
+  if(tipHit)return tipHit;
   const p=new THREE.Vector3();if(ray.ray.intersectPlane(plane,p)){const c=Math.round(p.x+(G.cols-1)/2),r=Math.round(p.z+(G.rows-1)/2);
-    if(c>=0&&r>=0&&c<G.cols&&r<G.rows){const o=G.grid[r][c];if(o&&o.kind==='animal')tapAnimal(o)}}
+    if(c>=0&&r>=0&&c<G.cols&&r<G.rows){const o=G.grid[r][c];if(o&&o.kind==='animal')return{a:o}}}
+  return null}
+cv.addEventListener('pointerdown',e=>{
+  if(state!=='play'||!G||G.done)return;
+  if(e.pointerType!=='mouse'){hoverXY=null;hoverA=null}
+  const k=pickAt(e.clientX,e.clientY);if(!k)return;
+  if(k.a)tapAnimal(k.a);else{k.o.wig=.6;SFX.tap()}
 });
+// mouse: the friend under the pointer perks up and the cursor turns into a hand, so it is clear what a click will pick
+let hoverXY=null,hoverA=null;
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hoverXY=[e.clientX,e.clientY]});
+cv.addEventListener('pointerleave',()=>{hoverXY=null;hoverA=null;cv.style.cursor=''});
+function updateHover(){if(!hoverXY)return;let a=null;if(state==='play'&&G&&!G.done){const k=pickAt(hoverXY[0],hoverXY[1]);if(k&&k.a&&k.a.state==='idle')a=k.a}
+  hoverA=a;const c=a?'pointer':'';if(cv.style.cursor!==c)cv.style.cursor=c}
 
 // ---------- update ----------
 function update(dt){
-  time+=dt;shake=Math.max(0,shake-dt*.6);tickTimer(dt);
+  time+=dt;shake=Math.max(0,shake-dt*.6);tickTimer(dt);updateHover();
   if(tipTimer>0&&tipTimer<50){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
   if(!G)return;
   let alive=0;
@@ -1324,11 +1403,12 @@ function update(dt){
     if(a.state==='exit'){const onB=Math.abs(a.wpos.x)<G.cols/2+.1&&Math.abs(a.wpos.z)<G.rows/2+.1;a.gy=(a.gy??BH)+((onB?BH:.02)-(a.gy??BH))*Math.min(1,dt*14);m.root.position.set(a.wpos.x,a.gy+hop,a.wpos.z)}
     else{const pos=cellPos(a.c,a.r);m.root.position.set(pos.x+DX[a.dir]*a.off,BH+drop+hop,pos.z+DZ[a.dir]*a.off)}
     const s=ap<=0?0.0001:(ap<1?easeOutBack(ap)*.4+.6:1)*(1-a.poof)+0.0001;
-    m.bob.scale.set(sx*s,sy*s,sz*s);
+    a.hv=(a.hv||0)+((hoverA===a?1:0)-(a.hv||0))*Math.min(1,dt*14);const hs=1+a.hv*.08;
+    m.bob.scale.set(sx*s*hs,sy*s*hs,sz*s*hs);
     m.bob.rotation.z=Math.sin(time*40)*a.wig*.18;
     m.ring.material.opacity=hintA===a?.55+.35*Math.sin(time*10):0;
     if(m.mark){m.mark.visible=(a.state==='idle'||a.state==='bump')&&a.appear>=1;if(m.mark.visible){const ph=Math.max(0,Math.sin(time*3+a.seed*6));m.mark.position.z=-.1+ph*.05;m.mark.position.y=.8+ph*.03}}
-    m.bob.position.y=hintA===a?Math.abs(Math.sin(time*7))*.15:0;
+    m.bob.position.y=(hintA===a?Math.abs(Math.sin(time*7))*.15:0)+a.hv*.08;
     m.blob.position.y=.02-m.root.position.y;m.blob.material.opacity=1;
   }
   capFly=capFly.filter(c=>{const u=c.userData;u.t=(u.t||0)+dt;c.position.y+=dt*(2.2-u.t*6);c.position.z-=dt*.9;c.rotation.z+=dt*7;c.scale.setScalar(Math.max(.001,1-u.t*1.6));if(u.t>.65){c.parent&&c.parent.remove(c);return false}return true});
@@ -1339,7 +1419,7 @@ function update(dt){
   for(const f of floats){f.life-=dt;f.y-=40*dt}floats=floats.filter(f=>f.life>0);
   if(hintT>0){hintT-=dt;if(hintT<=0)hintA=null}
   idleT-=dt;if(idleT<=0&&state==='play'){idleT=1.8+Math.random()*2.5;const idle=G.animals.filter(a=>a.state==='idle'&&!a.face&&!a.sleep);const a=idle[Math.random()*idle.length|0];if(a){a.hopT=.5;if(Math.random()<.45)emote('note',a.m.root,1.25,1,.6)}}
-  if(!G.done&&G.animals.every(a=>a.state==='gone')){G.done=true;setTimeout(win,450)}
+  if(!G.done&&G.animals.every(a=>a.state==='gone')){G.done=true;const g0=G;setTimeout(()=>{if(G===g0)win()},450)}
   camera.position.copy(camBase);camera.position.x+=Math.sin(time*.4)*.08;
   if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake}
   camera.lookAt(camTarget);
@@ -1364,8 +1444,8 @@ function drawFall(c,dt){const th=THEME.value;
     c.restore()}c.globalAlpha=1}
 let _fxT=performance.now();
 function drawFx(){
-  const c=fctx;c.clearRect(0,0,innerWidth,innerHeight);{const n=performance.now();drawFall(c,Math.min(.05,(n-_fxT)/1000));_fxT=n}
-  for(const m of motes){m.y-=m.v/60;m.x+=Math.sin(time*.6+m.ph)*.0006;if(m.y<-.05){m.y=1.05;m.x=Math.random()}
+  const c=fctx;c.clearRect(0,0,innerWidth,innerHeight);const fxN=performance.now(),fdt=Math.min(.05,(fxN-_fxT)/1000);_fxT=fxN;drawFall(c,fdt);
+  for(const m of motes){m.y-=m.v*fdt;m.x+=Math.sin(time*.6+m.ph)*.036*fdt;if(m.y<-.05){m.y=1.05;m.x=Math.random()}
     const a=.25+.35*Math.max(0,Math.sin(time*1.8+m.ph));const x=m.x*innerWidth,y=m.y*innerHeight;
     const gr=c.createRadialGradient(x,y,0,x,y,m.s*3);gr.addColorStop(0,`rgba(255,252,220,${a})`);gr.addColorStop(1,'rgba(255,252,220,0)');c.fillStyle=gr;c.beginPath();c.arc(x,y,m.s*3,0,7);c.fill()}
   for(const p of parts){const k=p.life/p.max;c.globalAlpha=Math.min(1,k*1.6);c.fillStyle=p.c;
@@ -1375,7 +1455,7 @@ function drawFx(){
     else if(p.t==='conf'){c.save();c.translate(p.x,p.y);c.rotate(p.life*8+p.s);c.fillRect(-5,-3,10,6);c.restore()}
     else{c.beginPath();c.arc(p.x,p.y,p.s*k,0,7);c.fill()}}
   c.globalAlpha=1;c.textAlign='center';c.lineJoin='round';
-  for(const f of floats){const k=f.life/f.max;c.globalAlpha=Math.min(1,k*2);c.font='28px Jua, system-ui';c.lineWidth=6;c.strokeStyle=f.red?'#c94a6c':'#5a3d32';c.strokeText(f.txt,f.x,f.y);c.fillStyle='#fff';c.fillText(f.txt,f.x,f.y)}
+  for(const f of floats){const k=f.life/f.max;c.globalAlpha=Math.min(1,k*2);{const k=uiK();c.font=Math.round(28*k)+'px Jua, system-ui';c.lineWidth=6*k}c.strokeStyle=f.red?'#c94a6c':'#5a3d32';c.strokeText(f.txt,f.x,f.y);c.fillStyle='#fff';c.fillText(f.txt,f.x,f.y)}
   c.globalAlpha=1;
 }
 
@@ -1389,19 +1469,19 @@ let last=performance.now();
 function loop(now){const rdt=(now-last)/1000,dt=Math.min(.05,rdt);last=now;tuneQuality(Math.min(rdt,.2));update(dt);renderer.render(scene,camera);drawFx();requestAnimationFrame(loop)}
 
 // ---------- flow ----------
-function show(id){try{shareLabel()}catch(e){}document.body.classList.toggle('inMenu',id==='ovTitle'||id==='ovLevels'||id==='ovShop');if(id==='ovShop'){['ovTitle','ovLevels','ovWin','ovFail'].forEach(k=>$(k).hidden=true);$('ovShop').hidden=false;state='menu';return}$('ovShop').hidden=true;if(id==='ovTitle'){bgmSong('nap');try{misBadge();bookBadge()}catch(e){}$('titleCoinN').textContent=save.coins||0}['ovTitle','ovLevels','ovWin','ovFail'].forEach(k=>$(k).hidden=k!==id);state=id?'menu':'play'}
+function show(id){try{shareLabel()}catch(e){}if(id)$('tip').hidden=true;document.body.classList.toggle('inMenu',id==='ovTitle'||id==='ovLevels'||id==='ovShop');if(id==='ovShop'){['ovTitle','ovLevels','ovWin','ovFail'].forEach(k=>$(k).hidden=true);$('ovShop').hidden=false;state='menu';return}$('ovShop').hidden=true;if(id==='ovTitle'){bgmSong('nap');try{misBadge();bookBadge()}catch(e){}$('titleCoinN').textContent=save.coins||0}['ovTitle','ovLevels','ovWin','ovFail'].forEach(k=>$(k).hidden=k!==id);state=id?'menu':'play'}
 function countUp(el,n){const t0=performance.now();const f=()=>{const k=Math.min(1,(performance.now()-t0)/700);el.textContent='+'+Math.round(n*k);if(k<1)requestAnimationFrame(f);else{SFX.coin&&SFX.coin()}};f();let i=0;const iv=setInterval(()=>{if(++i>6)clearInterval(iv);else SFX.tick&&SFX.tick(i)},100)}
 function win(){
   const st=Math.max(1,3-G.mist),L=G.L;
   save.stars[L]=Math.max(save.stars[L]||0,st);save.max=Math.min(MAX_L,Math.max(save.max,L+1));if(L>=MAX_L)save.allDone=1;persist();
   mis('clear');if(st===3)mis('star3');if(G.tier==='hard'||G.tier==='super')mis('hard');
-  startParty();bgmDuck(.12,4.5);
+  startParty();bgmDuck(.12,4.5);$('tip').hidden=true;
   {save.streak=(save.streak||0)+1;const k=save.streak,sb=Math.min(k-1,5)*2;if(sb)save.coins=(save.coins||0)+sb;let extra='';if(k%5===0){save.balloons=(save.balloons??3)+1;extra=' · 풍선 +1'}persist();
-   const e=$('winStreak');e.hidden=k<2;e.innerHTML=`🔥 연속 클리어 ${k}번! 보너스 +${sb}${extra}`}setTimeout(()=>SFX.stars(st),2000);
+   const e=$('winStreak');e.hidden=k<2;e.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12.4 1.8c.6 3.6 5.6 5.9 5.6 11.4a6 6 0 0 1-12 0c0-2.3 1-4 2.3-5.2.2 1.6.9 2.7 1.9 3.3-.3-3.4.3-6.9 2.2-9.5z" fill="#ff7a2e"/><path d="M12 12.2c.9 1.5 2.4 2.5 2.4 4.5a2.4 2.4 0 0 1-4.8 0c0-2 1.5-3 2.4-4.5z" fill="#ffd34d"/></svg>연속 클리어 ${k}번! 보너스 +${sb}${extra}`}setTimeout(()=>SFX.stars(st),2000);
   // coins: base + stars + tier bonus, first clear pays double
   const first=!G.cleared0,gain=(5+st*5+({hard:10,super:20}[G.tier]||0))*(first?2:1);save.coins=(save.coins||0)+gain;persist();G.gain=gain;G.doubled=false;$('bAdDouble').disabled=false;$('bAdDouble').querySelector('span').textContent=`광고 보고 코인 2배 (+${gain})`;
   $('winCoinN').textContent='+0';$('winCoinT').textContent=first?'첫 클리어 2배!':'';setTimeout(()=>countUp($('winCoinN'),gain),2300);
-  setTimeout(()=>{SFX.win();buzz([30,40,60]);for(let i=0;i<100;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.3,y:innerHeight*.35,vx:(Math.random()-.5)*750,vy:-Math.random()*650-100,life:1.8+Math.random(),max:2.8,s:Math.random()*6,c:['#ff8fab','#ffd34d','#7fdcc0','#9ac8ff','#fff'][i%5],t:'conf'})},1100);
+  setTimeout(()=>{SFX.win();buzz([30,40,60]);const C=party.cam||{fx:innerWidth/2,fy:innerHeight*.35};for(let i=0;i<100;i++)parts.push({x:C.fx+(Math.random()-.5)*innerWidth*.3,y:C.fy,vx:(Math.random()-.5)*750,vy:-Math.random()*650-100,life:1.8+Math.random(),max:2.8,s:Math.random()*6,c:['#ff8fab','#ffd34d','#7fdcc0','#9ac8ff','#fff'][i%5],t:'conf'})},1100);
   const msgs=['완벽해요! 한 번도 안 부딪혔어요','잘했어요! 거의 완벽해요','성공! 다음엔 별 3개 도전'];
   $('winT').textContent=`레벨 ${L} 탈출 성공!`;$('winP').textContent=L>=MAX_L?`${MAX_L}판을 모두 깼어요! 새 목장이 곧 열려요`:msgs[3-st];$('bNext').hidden=L>=MAX_L;
   const starSvg=on=>`<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on?'#ffd34d':'#e9dcc6'}" stroke="${on?'#e0951a':'#cbb99c'}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
@@ -1422,12 +1502,20 @@ function startParty(){
   for(let i=0;i<n;i++){const sp=seen[i%seen.length];const m=buildCritter(sp);const t=i-(n-1)/2;
     m.root.position.set(0,0,door);m.bob.scale.setScalar(.001);levelGroup.add(m.root);
     list.push({m,sp,x:t*.86,z:door+2.05-t*t*.06,delay:order.indexOf(i)*.16+.15,t:0,ph:i*.9,landed:false})}
-  $('left').style.opacity=0;party.on=true;party.k=0;party.list=list;party.home={b:camBase.clone(),t:camTarget.clone()};
+  $('left').style.opacity=0;party.on=true;party.k=0;party.list=list;party.home={b:camBase.clone(),t:camTarget.clone()};party.cam=partyFrame();
 }
+// frame the dancers in the part of the screen the win card leaves free: above the card on phones, left of it on wide screens, and far enough back that all seven fit
+function partyFrame(){const W=innerWidth,H=innerHeight,ov=$('ovWin'),card=ov.querySelector('.card');
+  const was=ov.hidden;ov.style.visibility='hidden';card.style.animation='none';ov.hidden=false;const r=card.getBoundingClientRect();ov.hidden=was;ov.style.visibility='';card.style.animation='';
+  const side=wideNow()&&r.left>W*.3,top=64*uiK();
+  const fx=side?r.left/2:W/2,fy=side?H*.52:Math.max(top+60,(top+r.top)/2+10),fw=side?r.left:W;
+  const th=Math.tan(camera.fov*Math.PI/360),asp=W/H,dist=Math.max(13,3.25/(th*asp)*(W/fw));
+  const p=58*Math.PI/180,up=new THREE.Vector3(0,Math.cos(p),-Math.sin(p)),a=(H/2-fy)/H*2*dist*th,b=(fx-W/2)/W*2*dist*th*asp;
+  return{tgt:new THREE.Vector3(-b,.55,G.track.door+2.1).addScaledVector(up,-a),dist,fx,fy}}
 function updateParty(dt){if(!party.on)return;
   party.k=Math.min(1,party.k+dt/1.6);const k=easeInOut(party.k),H=party.home,door=G.track.door;
-  const tgt=new THREE.Vector3(0,.3,door+3.1);const dir=H.b.clone().sub(H.t);const d0=dir.length();dir.normalize();
-  camTarget.lerpVectors(H.t,tgt,k);camBase.copy(camTarget).addScaledVector(dir,d0+(15-d0)*k);
+  const C=party.cam,dir=H.b.clone().sub(H.t);const d0=dir.length();dir.normalize();
+  camTarget.lerpVectors(H.t,C.tgt,k);camBase.copy(camTarget).addScaledVector(dir,d0+(C.dist-d0)*k);
   for(const p of party.list){p.t+=dt;const m=p.m;const u=clamp((p.t-p.delay)/.55,0,1);
     if(p.t<p.delay)continue;
     if(!p.out){p.out=true;envRef.bounce=1;SFX.poof()}
@@ -1557,7 +1645,7 @@ $('bBal').onclick=()=>{if(state!=='play'||!G||G.done)return;audio();
   if(n<=0){if((save.coins||0)<BAL_COST){toast(`풍선은 ${BAL_COST}코인이에요. 미션으로도 받을 수 있어요`);SFX.boing();return}
     save.coins-=BAL_COST;save.balloons=1;persist();balLabel();SFX.coin();toast(`${BAL_COST}코인으로 풍선을 샀어요`)}
   G.balMode=true;$('bBal').classList.add('on');SFX.hint();$('tipTx').textContent='풍선을 달아 줄 친구를 톡! 막혀 있어도 날아가요';$('tip').hidden=false;tipTimer=40};
-const BALLOON_G=new THREE.SphereGeometry(.26,18,14),STR_G=new THREE.CylinderGeometry(.008,.008,.62,5);
+const BALLOON_G=keep(new THREE.SphereGeometry(.26,18,14)),STR_G=keep(new THREE.CylinderGeometry(.008,.008,.62,5));
 function floatAway(a){G.balMode=false;$('bBal').classList.remove('on');$('tip').hidden=true;tipTimer=0;
   save.balloons=Math.max(0,(save.balloons??3)-1);persist();balLabel();mis('balloon');
   if(a.sleep)wake(a);G.grid[a.r][a.c]=null;a.state='float';a.ft=0;a.face='joy';a.faceT=9;
@@ -1566,9 +1654,9 @@ function floatAway(a){G.balMode=false;$('bBal').classList.remove('on');$('tip').
   for(const o of G.animals)if(o!==a&&o.state==='idle'&&Math.abs(o.c-a.c)+Math.abs(o.r-a.r)===1&&o.sleep)poke(o,.6);
   SFX.hint();setTimeout(()=>SFX.voice(a.sp),120);emote('heart',a.m.root,1.25,1,.7);if(hintA===a)hintA=null;renderHUD()}
 // ---------- golden critters carry a coin ----------
-const GOLD_G=(()=>{const g=new THREE.CylinderGeometry(.25,.25,.07,28);g.rotateX(Math.PI/2);return g})(),GOLD_M=M('#ffcc33',{metalness:.55,roughness:.28,emissive:'#b87a00',emissiveIntensity:.35});
+const GOLD_G=keep((()=>{const g=new THREE.CylinderGeometry(.25,.25,.07,28);g.rotateX(Math.PI/2);return g})()),GOLD_STAR_G=keep(new THREE.CircleGeometry(.15,5)),GOLD_M=M('#ffcc33',{metalness:.55,roughness:.28,emissive:'#b87a00',emissiveIntensity:.35});
 const GOLD_IN=M('#fff0a0',{metalness:.3,roughness:.3,emissive:'#d9a000',emissiveIntensity:.3});
-function addGold(a){const g=new THREE.Group();const c=new THREE.Mesh(GOLD_G,GOLD_M);const s=new THREE.Mesh(new THREE.CircleGeometry(.15,5),GOLD_IN);s.position.z=.037;s.rotation.z=Math.PI/2;const s2=s.clone();s2.position.z=-.037;s2.rotation.y=Math.PI;c.add(s,s2);g.add(c);g.position.y=1.3;a.m.root.add(g);a.m.gold=g;c.castShadow=true;const h=new THREE.Mesh(BLOB_G,GOLD_HALO);h.scale.setScalar(1.25);h.position.y=-1.27;h.renderOrder=1;g.add(h);a.m.halo=h}
+function addGold(a){const g=new THREE.Group();g.userData.noPick=1;const c=new THREE.Mesh(GOLD_G,GOLD_M);const s=new THREE.Mesh(GOLD_STAR_G,GOLD_IN);s.position.z=.037;s.rotation.z=Math.PI/2;const s2=s.clone();s2.position.z=-.037;s2.rotation.y=Math.PI;c.add(s,s2);g.add(c);g.position.y=1.3;a.m.root.add(g);a.m.gold=g;c.castShadow=true;const h=new THREE.Mesh(BLOB_G,GOLD_HALO);h.scale.setScalar(1.25);h.position.y=-1.27;h.renderOrder=1;g.add(h);a.m.halo=h}
 const GOLD_HALO=new THREE.MeshBasicMaterial({map:blobTex,color:'#ffd34d',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9});
 function onGone(a){save.res=save.res||{};save.res[a.sp]=(save.res[a.sp]||0)+1;if(!a.gold)return;a.gold=false;const n=5;save.coins=(save.coins||0)+n;persist();G.goldGot=(G.goldGot||0)+n;mis('gold');
   const[ex,ey]=toScreen(new THREE.Vector3(0,1.6,G.track?G.track.door:0));floats.push({x:clamp(ex,90,innerWidth-90),y:ey-10,txt:'황금 코인 +'+n,life:1.2,max:1.2});SFX.coin&&SFX.coin();
@@ -1602,6 +1690,8 @@ const IOS_APP=NATIVE&&Capacitor.getPlatform&&Capacitor.getPlatform()==='ios';
 const AD_IDS=IOS_APP?{reward:'ca-app-pub-3940256099942544/1712485313',inter:'ca-app-pub-3940256099942544/4411468910'}:{reward:'ca-app-pub-3940256099942544/5224354917',inter:'ca-app-pub-3940256099942544/1033173712'};
 const AD_TEST=true; // set false for the store release, after your own AdMob ids are in
 const ADMOB=()=>NATIVE&&Capacitor.Plugins&&Capacitor.Plugins.AdMob;
+// on the web there are no ads and no purchases: the ad buttons, the shop's paid items and the between-level ad stay hidden (only the app shell shows them)
+if(!NATIVE)document.body.classList.add('noAds');
 if(ADMOB())try{ADMOB().initialize({initializeForTesting:AD_TEST})}catch(e){}
 let adCb=null,adTimer=0;
 function testAd(title,sec,reward,cb){$('adT').textContent=title;const b=$('bAdDone');b.disabled=true;b.textContent=`${sec}초…`;$('adBar').style.width='0';$('ovAd').hidden=false;bgmDuck(.05,sec+1);
@@ -1614,7 +1704,7 @@ const ADS={
     testAd(title,5,true,cb)},
   // between levels, never in the first 20 levels, at most every 3 clears, never after buying "no ads"
   inter(cb){save.adCnt=(save.adCnt||0)+1;persist();
-    if(save.noAds||!G||G.L<20||save.adCnt<3)return cb();save.adCnt=0;persist();const A=ADMOB();
+    if(!NATIVE||save.noAds||!G||G.L<20||save.adCnt<3)return cb();save.adCnt=0;persist();const A=ADMOB();
     if(A){A.prepareInterstitial({adId:AD_IDS.inter,isTesting:AD_TEST}).then(()=>A.showInterstitial()).catch(()=>{}).finally(cb);return}
     testAd('잠깐 광고',3,false,cb)}};
 // rewarded: one more heart
@@ -1658,14 +1748,16 @@ $('bCont').onclick=()=>{if((save.coins||0)<30||!G)return;save.coins-=30;persist(
   const hs=$('hearts').children[0];if(hs)hs.animate([{transform:'scale(.2)'},{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});bgmDuck(.5,.1)};
 $('bRetry').onclick=()=>{SFX.ui();save.streak=0;persist();show(null);startLevel(G.L)};
 $('bFailMenu').onclick=()=>{SFX.ui();save.streak=0;persist();show('ovTitle')};
-$('bRe').onclick=()=>{if(state!=='play')return;audio();SFX.ui();startLevel(G.L)};
-$('bMenu').onclick=()=>{audio();SFX.ui();show('ovTitle')};
-$('bHint').onclick=()=>{if(state!=='play'||!G||G.done)return;audio();SFX.hint();
-  const free=G.animals.filter(a=>a.state==='idle'&&!a.sleep&&checkFree(a).free);if(free.length){hintA=free[Math.random()*free.length|0];hintT=2.4;hintA.wig=.5}};
+$('bRe').onclick=()=>{if(state!=='play'||G.done)return;audio();SFX.ui();startLevel(G.L)};
+$('bMenu').onclick=()=>{if(state==='play'&&G&&G.done)return;audio();SFX.ui();show('ovTitle')};
+// hint: free, but it rests for a few seconds after each use so a board cannot be cleared by hint alone (level 1 is practice, no rest)
+$('bHint').onclick=()=>{if(state!=='play'||!G||G.done)return;const now=performance.now(),b=$('bHint');if(now<hintCdT)return;audio();SFX.hint();
+  const free=G.animals.filter(a=>a.state==='idle'&&!a.sleep&&checkFree(a).free);if(free.length){hintA=free[Math.random()*free.length|0];hintT=2.4;hintA.wig=.5;
+    if(G.L>1){hintCdT=now+4000;b.classList.remove('cd');void b.offsetWidth;b.classList.add('cd');clearTimeout(b._cd);b._cd=setTimeout(()=>b.classList.remove('cd'),4000)}}};
 
 addEventListener('resize',resize);
 resize();
-startLevel(Math.max(4,Math.min(save.max,8)));state='menu';$('tip').hidden=true;document.body.classList.add('inMenu');
+startLevel(Math.max(4,Math.min(save.max,8)),true);bgmSong('nap');state='menu';$('tip').hidden=true;document.body.classList.add('inMenu');
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch')document.body.classList.add('touched')},true);
 // PC 키보드: Enter/Space 큰 단추, R 다시, H 힌트, B 풍선, Esc 메뉴나 닫기
 addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
@@ -1680,7 +1772,7 @@ $('loading').classList.add('out');setTimeout(()=>$('loading').hidden=true,600);i
 requestAnimationFrame(loop);
 window.__render=async(kind,sec=8)=>{const keep={AC,master,REV,g:BGM.gain,song:BGM.song,snd:save.sound,mus:save.music};
   const off=new OfflineAudioContext(2,44100*sec,44100);AC=off;REV=null;_nb=null;
-  const comp=off.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;comp.connect(off.destination);master=off.createGain();master.gain.value=.6;master.connect(comp);
+  const comp=mkBus(off);master=off.createGain();master.gain.value=.8;master.connect(comp);
   const len=off.sampleRate*1.8|0,ir=off.createBuffer(2,len,off.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const k=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-k,3.2)}}
   const conv=off.createConvolver();conv.buffer=ir;REV=off.createGain();REV.connect(conv);const wet=off.createGain();wet.gain.value=.22;conv.connect(wet);wet.connect(comp);
   save.sound=true;BGM.gain=off.createGain();BGM.gain.gain.value=.5;BGM.gain.connect(master);const sg=off.createGain();sg.gain.value=.35;BGM.gain.connect(sg);sg.connect(REV);

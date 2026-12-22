@@ -26,15 +26,16 @@ rep('<title>몽글 목장 대탈출</title>', '<title>Mongle Farm Escape</title>
     '#bAdHeart,#bAdDouble,#bAdCoin,#bShare,#bShareWin,#bInstall,#iosTip,#bMove,#kakaoNote,#iapGrid,.shopH{display:none!important}</style>')
 # three.js: 외부 CDN 대신 파일 안에
 rep('<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>', '<script>' + open(three, encoding='utf8').read().replace('</script', '<\\/script') + '</script>\n<script>var MG_DICT=' + json.dumps(rows, ensure_ascii=False) + ';\n' + open(os.path.join(HERE, 'mg_i18n.js'), encoding='utf8').read() + '</script>')
-# 카카오 전환 끔, 판 사이 광고 없음, 간판의 광고 문의와 공유 홍보 빼기
+# 카카오 전환 끔, 판 사이 광고 없음, 간판의 공유 홍보 빼기
 rep("const IN_KAKAO=/KAKAOTALK/i.test(navigator.userAgent);", "const IN_KAKAO=false;")
 rep("inter(cb){save.adCnt=", "inter(cb){return cb();save.adCnt=")
-s, n = re.subn(r"const BILL_ADS=\[\{t:'모자 가게'.*?\];", "const BILL_ADS=[{t:'모자 가게',s:'새 모자 입고!',bg:'#ffc9dc',fg:'#d6336c',ic:'hat'},{t:'오늘의 미션',s:'깨면 코인 듬뿍',bg:'#c8f5b8',fg:'#2e8a1e',ic:'star'}];", s, flags=re.S)
+s, n = re.subn(r"const BILL_ADS=\[\{t:'모자 가게'.*?\];", "const BILL_ADS=[{t:'모자 가게',s:'새 모자 입고!',bg:'#ffc9dc',fg:'#d6336c',ic:'hat'},{t:'친구 도감',s:'친구를 모아 보세요',bg:'#ffe58a',fg:'#a5620a',ic:'star'},{t:'오늘의 미션',s:'깨면 코인 듬뿍',bg:'#c8f5b8',fg:'#2e8a1e',ic:'star'}];", s, flags=re.S)
 if n != 1: raise SystemExit('BILL_ADS 못 찾음')
 rep("const SHARE_URL='https://jjuni5885-commits.github.io/mongle-farm/';", "const SHARE_URL=location.href.split('#')[0];")
 # 처음 온 사람은 바로 1레벨
-rep("startLevel(Math.max(4,Math.min(save.max,8)));state='menu';$('tip').hidden=true;",
-    "if((save.max||1)<=1&&!Object.keys(save.stars||{}).length){show(null);startLevel(1)}else{startLevel(Math.max(4,Math.min(save.max,8)));state='menu';$('tip').hidden=true;}")
+# (메뉴 표시(inMenu)까지 같이 바꾼다. 따로 두면 첫 판에서 레벨, 하트, 힌트 단추가 숨겨진다)
+rep("startLevel(Math.max(4,Math.min(save.max,8)),true);bgmSong('nap');state='menu';$('tip').hidden=true;document.body.classList.add('inMenu');",
+    "if((save.max||1)<=1&&!Object.keys(save.stars||{}).length){show(null);startLevel(1)}else{startLevel(Math.max(4,Math.min(save.max,8)),true);bgmSong('nap');state='menu';$('tip').hidden=true;document.body.classList.add('inMenu')}")
 os.makedirs(outd, exist_ok=True)
 open(os.path.join(outd, 'index.html'), 'w', encoding='utf8').write(s)
 print('rows', len(rows), 'bytes', len(s.encode('utf8')))

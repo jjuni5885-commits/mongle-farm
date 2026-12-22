@@ -132,8 +132,8 @@
 191	Balloon item
 192	Daily gift
 K	{0}장 {s}	Ch. {0} {s}
-K	🔥 연속 클리어 {0}번! 보너스 +{1}	🔥 {0}-clear streak! Bonus +{1}
-K	🔥 연속 클리어 {0}번! 보너스 +{1} · 풍선 +1	🔥 {0}-clear streak! Bonus +{1}, balloon +1
+K	연속 클리어 {0}번! 보너스 +{1}	{0}-clear streak! Bonus +{1}
+K	연속 클리어 {0}번! 보너스 +{1} · 풍선 +1	{0}-clear streak! Bonus +{1}, balloon +1
 K	황금 코인 +{0} 획득!	Golden coins +{0}!
 K	미션 {0}개 완료!	{0} missions done!
 K	메뉴의 미션에서 보상을 받아요	Claim rewards in the menu's Missions
@@ -167,3 +167,4 @@ K	30개로 20초 받고 이어하기	Continue +20s for 30 coins
 K	광고 보고 20초 받고 이어하기	Watch an ad for +20s
 K	남은 시간	Time left
 194	Keyboard: Enter start, R retry, H hint, B balloon, Esc menu
+K	친구를 모아 보세요	Collect them all!
