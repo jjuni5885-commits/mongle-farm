@@ -1057,8 +1057,9 @@ function params(L){
   return{cols,rows,count:Math.round(cells*dens),rocks:Math.min(rocks,Math.floor(cells*.07)),sleep,shape,mask,tier};
 }
 // time limit: hard and super boards from L10, normal boards from L31. Seconds per friend shrink as levels go up
+// levels 10 to 20 get 40% more time (new players ran out of clock when the board jumps to full size), easing back to the plain numbers by L32
 function timeLimit(L,tier,n){if(L<10||tier==='easy'||(tier==='normal'&&L<31))return 0;
-  const k=clamp(2.2-(L-10)*.012,1.5,2.2)*(tier==='hard'?1.15:tier==='normal'?1.35:1);return Math.round((n*k+8)/5)*5}
+  const k=clamp(2.2-(L-10)*.012,1.5,2.2)*(tier==='hard'?1.15:tier==='normal'?1.35:1),ease=1+.4*clamp((32-L)/12,0,1);return Math.round((n*k+8)*ease/5)*5}
 // level tiers: how a level feels. pick = which of the generated boards to keep (0 = most open, 1 = most tangled)
 const TIERS={easy:{name:'쉬어가는 판',size:-1,dens:-.14,rock:-1,sleep:-2,maxC:7,maxR:8,pick:.15,tries:14,bend:0},
   normal:{name:'보통',size:0,dens:0,rock:0,sleep:0,pick:.85,tries:20,bend:1.4,out:.35},
